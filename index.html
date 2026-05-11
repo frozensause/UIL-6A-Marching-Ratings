@@ -1,0 +1,1276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UIL 6A Marching Band · Franchise Intelligence 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080d;--bg2:#0d0f18;--bg3:#111422;--card:#0f1220;
+  --border:#1c2035;--border2:#252a42;
+  --gold:#e8b84b;--gold2:#c99a1e;--gold-glow:rgba(232,184,75,.18);
+  --silver:#9aa5be;--bronze:#b87333;
+  --blue:#4a8fff;--blue-dark:#1e4fa0;
+  --green:#3ecf7a;--red:#ef4444;--cyan:#06e5d0;--purple:#a259f7;
+  --text:#c8d0e8;--muted:#5a6480;--dim:#2e3452;
+  --s-color:#e8b84b;--a-color:#4a8fff;--b-color:#3ecf7a;--c-color:#9aa5be;--d-color:#ef4444;
+  --legend-glow:rgba(232,184,75,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);font-family:'Rajdhani',sans-serif;color:var(--text);min-height:100vh;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+
+/* ─── BOOT ─── */
+#boot{position:fixed;inset:0;z-index:999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:opacity .7s ease;}
+#boot.gone{opacity:0;pointer-events:none;}
+.boot-scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(78,255,200,.015) 4px);pointer-events:none;}
+.boot-logo{font-family:'Orbitron',monospace;font-size:clamp(42px,9vw,96px);font-weight:900;letter-spacing:6px;color:#fff;text-align:center;line-height:.95;text-shadow:0 0 60px rgba(232,184,75,.4);}
+.boot-logo em{color:var(--gold);font-style:normal;}
+.boot-sub{font-family:'Rajdhani',sans-serif;font-size:13px;letter-spacing:8px;color:#3a4060;text-transform:uppercase;margin-top:18px;}
+.boot-press{font-family:'Orbitron',monospace;font-size:13px;letter-spacing:5px;color:var(--gold);text-transform:uppercase;margin-top:48px;animation:blink 1.3s ease-in-out infinite;}
+.boot-ver{position:absolute;bottom:24px;right:32px;font-family:'Orbitron',monospace;font-size:10px;letter-spacing:3px;color:#1e2238;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ─── APP ─── */
+#app{display:none;}#app.on{display:block;}
+
+/* ─── NAV ─── */
+.nav{height:52px;background:rgba(7,8,13,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:14px;position:sticky;top:0;z-index:300;}
+.nav-mark{font-family:'Orbitron',monospace;font-weight:700;font-size:15px;letter-spacing:3px;color:var(--gold);cursor:pointer;flex-shrink:0;}
+.nav-mark span{color:#fff;}
+.nav-sep{width:1px;height:20px;background:var(--border2);}
+.nav-crumb{font-size:12px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;cursor:pointer;}
+.nav-crumb .here{color:var(--text);}
+.nav-back{margin-left:auto;font-family:'Orbitron',monospace;font-size:10px;letter-spacing:2px;color:var(--blue);text-transform:uppercase;cursor:pointer;padding:7px 14px;border:1px solid rgba(74,143,255,.3);border-radius:2px;display:none;transition:.2s;white-space:nowrap;}
+.nav-back:hover{background:rgba(74,143,255,.08);}
+.nav-back.on{display:flex;align-items:center;gap:6px;}
+
+/* ─── ROSTER ─── */
+#roster{padding:36px 20px;max-width:1440px;margin:0 auto;}
+.roster-hdr{text-align:center;margin-bottom:32px;}
+.roster-hdr h1{font-family:'Orbitron',monospace;font-size:clamp(28px,4.5vw,48px);font-weight:900;letter-spacing:3px;color:#fff;}
+.roster-hdr .sub{font-size:12px;letter-spacing:5px;color:var(--muted);text-transform:uppercase;margin-top:8px;}
+.gold-rule{width:56px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:14px auto;}
+.roster-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+
+/* band card */
+.bcard{background:var(--card);border:1px solid var(--border);border-radius:4px;overflow:hidden;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s;position:relative;}
+.bcard:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.7);border-color:var(--border2);}
+.bcard.r1{border-color:rgba(232,184,75,.45);box-shadow:0 0 20px rgba(232,184,75,.08);}
+.bcard.r2{border-color:rgba(154,165,190,.3);}
+.bcard.r3{border-color:rgba(184,115,51,.35);}
+.bcard-top-bar{height:3px;}
+.r1 .bcard-top-bar{background:linear-gradient(90deg,var(--gold2),var(--gold));}
+.r2 .bcard-top-bar{background:linear-gradient(90deg,#667,var(--silver));}
+.r3 .bcard-top-bar{background:linear-gradient(90deg,var(--bronze),#d09050);}
+.bcard:not(.r1):not(.r2):not(.r3) .bcard-top-bar{background:linear-gradient(90deg,var(--blue-dark),var(--blue));}
+.bcard-body{padding:14px 16px;}
+.bcard-row{display:flex;align-items:flex-start;gap:10px;}
+.bcard-rank{font-family:'Orbitron',monospace;font-weight:900;font-size:32px;line-height:1;color:var(--dim);min-width:32px;flex-shrink:0;}
+.r1 .bcard-rank{color:var(--gold);}
+.r2 .bcard-rank{color:var(--silver);}
+.r3 .bcard-rank{color:var(--bronze);}
+.bcard-info{flex:1;}
+.bcard-school{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;line-height:1.2;color:#fff;letter-spacing:.5px;}
+.bcard-isd{font-size:11px;color:var(--muted);margin-top:2px;letter-spacing:.5px;}
+.bcard-ovr-block{text-align:right;}
+.bcard-ovr{font-family:'Orbitron',monospace;font-weight:900;font-size:40px;line-height:1;display:block;}
+.bcard-ovr-lbl{font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;}
+.bcard-sections{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);}
+.bsec{text-align:center;}
+.bsec-v{font-family:'Orbitron',monospace;font-weight:700;font-size:15px;display:block;line-height:1;}
+.bsec-l{font-size:9px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;display:block;margin-top:2px;}
+.bcard-foot{padding:8px 16px 10px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);}
+.dev-pill{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:3px 9px;border-radius:2px;border:1px solid;}
+.dev-legend{color:var(--gold);border-color:rgba(232,184,75,.3);background:rgba(232,184,75,.07);}
+.dev-super{color:var(--blue);border-color:rgba(74,143,255,.3);background:rgba(74,143,255,.07);}
+.dev-star{color:var(--green);border-color:rgba(62,207,122,.3);background:rgba(62,207,122,.07);}
+.dev-rising{color:var(--cyan);border-color:rgba(6,229,208,.3);background:rgba(6,229,208,.07);}
+.dev-decline{color:var(--red);border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.07);}
+.dev-steady{color:var(--muted);border-color:rgba(90,100,128,.3);background:rgba(90,100,128,.07);}
+.bcard-city{font-size:10px;letter-spacing:1px;color:var(--dim);}
+
+/* ─── OVR COLORS ─── */
+.ovr-s{color:var(--gold);}
+.ovr-a{color:var(--blue);}
+.ovr-b{color:var(--green);}
+.ovr-c{color:var(--silver);}
+.ovr-d{color:var(--red);}
+
+/* ─── PROFILE ─── */
+#profile{display:none;}
+#profile.on{display:block;}
+
+.hero{padding:32px 24px 24px;background:linear-gradient(145deg,var(--bg2),#0b0d1a);border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.hero::before{content:attr(data-n);position:absolute;right:-16px;top:-28px;font-family:'Orbitron',monospace;font-weight:900;font-size:180px;color:rgba(255,255,255,.025);line-height:1;pointer-events:none;user-select:none;}
+.hero-inner{max-width:1200px;margin:0 auto;display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;}
+.hero-left{flex:1;min-width:220px;}
+.hero-eye{font-size:11px;letter-spacing:5px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;}
+.hero-name{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(26px,4.5vw,52px);letter-spacing:1px;color:#fff;line-height:1;}
+.hero-sub{font-size:12px;color:var(--muted);margin-top:5px;letter-spacing:.5px;}
+.hero-show{font-family:'Rajdhani',sans-serif;font-size:14px;color:var(--blue);margin-top:7px;font-style:italic;letter-spacing:.5px;}
+.hero-medals{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;}
+.medal-tag{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:2px;border:1px solid;}
+.mg{color:var(--gold);border-color:rgba(232,184,75,.3);background:rgba(232,184,75,.06);}
+.ms{color:var(--silver);border-color:rgba(154,165,190,.3);background:rgba(154,165,190,.06);}
+.mb{color:var(--bronze);border-color:rgba(184,115,51,.3);background:rgba(184,115,51,.06);}
+.mboa{color:var(--blue);border-color:rgba(74,143,255,.3);background:rgba(74,143,255,.06);}
+.mpop{color:var(--cyan);border-color:rgba(6,229,208,.3);background:rgba(6,229,208,.06);}
+.hero-right{display:flex;gap:14px;align-items:flex-start;flex-shrink:0;}
+.ovr-block{text-align:center;padding:14px 18px;background:rgba(0,0,0,.45);border:1px solid var(--border2);border-radius:4px;min-width:96px;}
+.ovr-num{font-family:'Orbitron',monospace;font-weight:900;font-size:64px;line-height:1;display:block;}
+.ovr-lbl{font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;}
+.hero-badges{display:flex;flex-direction:column;gap:8px;padding-top:4px;}
+
+/* ─── TABS ─── */
+.tabs{background:var(--bg2);border-bottom:1px solid var(--border);display:flex;overflow-x:auto;padding:0 20px;}
+.tab{font-family:'Orbitron',monospace;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);padding:14px 16px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:.2s;flex-shrink:0;}
+.tab:hover{color:var(--text);}
+.tab.on{color:var(--gold);border-bottom-color:var(--gold);}
+
+/* ─── TAB PANES ─── */
+.pane{display:none;padding:28px 20px;max-width:1200px;margin:0 auto;}
+.pane.on{display:block;}
+
+/* section label */
+.sec-lbl{font-family:'Orbitron',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--border);margin-bottom:16px;}
+
+/* ability card — game mechanic style */
+.ability-card{border-radius:4px;overflow:hidden;margin-bottom:20px;}
+.abil-header{display:flex;align-items:center;gap:14px;padding:16px 18px;background:rgba(74,143,255,.06);border:1px solid rgba(74,143,255,.2);border-bottom:none;}
+.abil-icon{font-size:28px;flex-shrink:0;}
+.abil-title-block{}
+.abil-name{font-family:'Orbitron',monospace;font-weight:700;font-size:18px;color:var(--blue);letter-spacing:1px;}
+.abil-type-row{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;}
+.abil-badge{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:2px 7px;border-radius:2px;}
+.ab-passive{color:var(--green);background:rgba(62,207,122,.1);border:1px solid rgba(62,207,122,.25);}
+.ab-active{color:var(--gold);background:rgba(232,184,75,.1);border:1px solid rgba(232,184,75,.25);}
+.ab-cond{color:var(--cyan);background:rgba(6,229,208,.08);border:1px solid rgba(6,229,208,.2);}
+.abil-body{padding:14px 18px;background:rgba(74,143,255,.03);border:1px solid rgba(74,143,255,.2);border-top:1px solid rgba(74,143,255,.08);}
+.abil-rule{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;font-size:13px;}
+.abil-rule:last-child{margin-bottom:0;}
+.abil-rule-label{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);width:80px;flex-shrink:0;padding-top:1px;}
+.abil-rule-val{color:var(--text);line-height:1.55;}
+.abil-rule-val strong{color:var(--gold);}
+.abil-divider{width:100%;height:1px;background:rgba(74,143,255,.12);margin:8px 0;}
+
+/* two col layout */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+@media(max-width:680px){.two-col{grid-template-columns:1fr;}}
+
+/* card block */
+.card-block{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:18px;margin-bottom:18px;}
+.card-block:last-child{margin-bottom:0;}
+
+/* dev trajectory */
+.dev-traj{font-size:13px;color:var(--muted);line-height:1.65;}
+.dev-traj strong{color:var(--text);}
+
+/* traits */
+.traits-wrap{display:flex;gap:7px;flex-wrap:wrap;}
+.tr{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:2px;border:1px solid;}
+.tr-g{color:var(--gold);border-color:rgba(232,184,75,.3);background:rgba(232,184,75,.06);}
+.tr-b{color:var(--blue);border-color:rgba(74,143,255,.3);background:rgba(74,143,255,.06);}
+.tr-n{color:var(--green);border-color:rgba(62,207,122,.3);background:rgba(62,207,122,.06);}
+.tr-p{color:var(--purple);border-color:rgba(162,89,247,.3);background:rgba(162,89,247,.06);}
+.tr-r{color:var(--red);border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.06);}
+.tr-c{color:var(--cyan);border-color:rgba(6,229,208,.3);background:rgba(6,229,208,.06);}
+
+/* prelims vs finals */
+.compare-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+.cmp-lbl{font-family:'Orbitron',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);width:72px;flex-shrink:0;}
+.cmp-bar{flex:1;height:8px;background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden;}
+.cmp-fill{height:100%;border-radius:4px;}
+.fill-pre{background:linear-gradient(90deg,var(--blue-dark),var(--blue));}
+.fill-fin{background:linear-gradient(90deg,var(--gold2),var(--gold));}
+.cmp-val{font-family:'Orbitron',monospace;font-weight:700;font-size:15px;width:36px;text-align:right;flex-shrink:0;}
+
+/* weather grid */
+.wx-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px;}
+.wx-cell{text-align:center;padding:10px 6px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:3px;}
+.wx-icon{font-size:18px;margin-bottom:3px;}
+.wx-label{font-family:'Rajdhani',sans-serif;font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-bottom:3px;display:block;}
+.wx-score{font-family:'Orbitron',monospace;font-weight:700;font-size:22px;display:block;}
+
+/* SECTION CARDS */
+.sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+.sec-card{background:var(--card);border:1px solid var(--border);border-radius:4px;overflow:hidden;cursor:pointer;transition:border-color .2s;}
+.sec-card:hover{border-color:var(--border2);}
+.sec-card.expanded{border-color:var(--blue);}
+.sc-top{padding:16px;}
+.sc-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;}
+.sc-name{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;letter-spacing:1.5px;text-transform:uppercase;}
+.sc-score{font-family:'Orbitron',monospace;font-weight:900;font-size:38px;line-height:1;}
+.sc-tier{font-family:'Orbitron',monospace;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;}
+.sc-bar-wrap{height:5px;background:rgba(255,255,255,.05);border-radius:3px;overflow:hidden;margin-bottom:10px;}
+.sc-bar{height:100%;border-radius:3px;}
+.sc-desc{font-size:12px;color:var(--muted);line-height:1.5;}
+.sc-expand-hint{font-family:'Orbitron',monospace;font-size:9px;letter-spacing:2px;color:var(--blue);text-transform:uppercase;display:flex;align-items:center;gap:4px;margin-top:10px;opacity:.7;}
+.sc-detail{display:none;padding:0 16px 16px;border-top:1px solid var(--border);}
+.sec-card.expanded .sc-detail{display:block;padding-top:14px;}
+.sc-subs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+.sc-sub{display:flex;justify-content:space-between;align-items:center;font-size:12px;}
+.sc-sub-name{color:var(--muted);letter-spacing:.5px;}
+.sc-sub-val{font-family:'Orbitron',monospace;font-size:13px;font-weight:700;}
+.sc-detail-note{font-size:12px;color:var(--muted);line-height:1.55;padding-top:10px;border-top:1px solid var(--border);}
+
+/* DIRECTOR CARD */
+.dir-card{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:22px;}
+.dir-layout{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;}
+.dir-avatar{width:110px;height:130px;border-radius:6px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.dir-avatar-initials{font-family:'Orbitron',monospace;font-weight:900;font-size:38px;color:rgba(255,255,255,.9);letter-spacing:2px;text-shadow:0 2px 12px rgba(0,0,0,.5);z-index:1;}
+.dir-avatar-bg{position:absolute;inset:0;}
+.dir-avatar-bar{position:absolute;bottom:0;left:0;right:0;height:28px;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;}
+.dir-avatar-yrs{font-family:'Orbitron',monospace;font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.7);text-transform:uppercase;}
+.dir-info{flex:1;min-width:200px;}
+.dir-name{font-family:'Orbitron',monospace;font-weight:700;font-size:22px;color:#fff;letter-spacing:1px;}
+.dir-title{font-size:12px;color:var(--muted);margin-top:3px;letter-spacing:.5px;}
+.dir-archetype{display:inline-block;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);padding:4px 10px;border:1px solid rgba(232,184,75,.25);background:rgba(232,184,75,.07);border-radius:2px;margin-top:8px;}
+.dir-bio{font-size:13px;color:var(--muted);line-height:1.65;margin-top:14px;}
+.dir-abil{background:rgba(232,184,75,.04);border:1px solid rgba(232,184,75,.15);border-radius:3px;padding:14px;margin-top:14px;}
+.dir-abil-lbl{font-family:'Orbitron',monospace;font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:5px;}
+.dir-abil-name{font-family:'Orbitron',monospace;font-weight:700;font-size:15px;color:var(--gold);margin-bottom:5px;}
+.dir-abil-desc{font-size:12px;color:var(--muted);line-height:1.55;}
+.dir-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px;}
+.ds{text-align:center;padding:8px;background:rgba(255,255,255,.02);border-radius:2px;border:1px solid var(--border);}
+.ds-v{font-family:'Orbitron',monospace;font-size:10px;font-weight:700;color:var(--gold);display:block;line-height:1.3;}
+.ds-l{font-size:9px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;display:block;margin-top:3px;}
+
+/* HISTORY */
+.hist-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);}
+.hist-yr{font-family:'Orbitron',monospace;font-weight:700;font-size:16px;width:56px;flex-shrink:0;color:var(--muted);}
+.hist-evt{flex:1;font-size:13px;letter-spacing:.3px;}
+.hist-res{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:13px;letter-spacing:.5px;text-align:right;min-width:80px;}
+.rg{color:var(--gold);}
+.rs{color:var(--silver);}
+.rb{color:var(--bronze);}
+.rbl{color:var(--blue);}
+.rn{color:var(--green);}
+.rm{color:var(--muted);}
+
+/* REGION */
+.reg-block{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:18px;margin-bottom:16px;}
+.reg-title{font-family:'Orbitron',monospace;font-weight:700;font-size:22px;color:#fff;}
+.reg-code{font-size:11px;letter-spacing:3px;color:var(--blue);text-transform:uppercase;margin-top:2px;}
+.reg-diff-row{display:flex;align-items:center;gap:12px;margin-top:14px;}
+.reg-diff-lbl{font-family:'Orbitron',monospace;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;width:64px;flex-shrink:0;}
+.reg-diff-bar{flex:1;height:8px;background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden;}
+.reg-diff-fill{height:100%;border-radius:4px;}
+.reg-diff-val{font-family:'Orbitron',monospace;font-weight:700;font-size:18px;width:36px;text-align:right;}
+.reg-info{font-size:13px;color:var(--muted);line-height:1.65;margin-top:14px;}
+.rival-header{font-family:'Orbitron',monospace;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin:14px 0 6px;}
+.rival-row{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;}
+.rival-row strong{color:var(--text);}
+.rival-row span{color:var(--muted);}
+
+/* CONTEXT TAB */
+.ctx-section{margin-bottom:24px;}
+.ctx-section h3{font-family:'Orbitron',monospace;font-size:13px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:10px;}
+.ctx-section p{font-size:13px;color:var(--muted);line-height:1.7;}
+.ctx-section p+p{margin-top:8px;}
+.ctx-stats-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:10px;}
+.ctx-stat{background:var(--card);border:1px solid var(--border);border-radius:3px;padding:12px;text-align:center;}
+.ctx-stat-val{font-family:'Orbitron',monospace;font-weight:700;font-size:20px;color:var(--gold);display:block;}
+.ctx-stat-lbl{font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-top:3px;display:block;}
+
+/* quick mini stat bars (overview) */
+.mini-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+.mbl{font-size:11px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;width:88px;flex-shrink:0;}
+.mbw{flex:1;height:6px;background:rgba(255,255,255,.05);border-radius:3px;overflow:hidden;}
+.mbf{height:100%;border-radius:3px;}
+.mbv{font-family:'Orbitron',monospace;font-weight:700;font-size:16px;width:30px;text-align:right;flex-shrink:0;}
+
+/* bar section colors */
+.bar-cg{background:linear-gradient(90deg,#6a1fd0,#a259f7);}
+.bar-brs{background:linear-gradient(90deg,#b45309,var(--gold));}
+.bar-ww{background:linear-gradient(90deg,#065f46,var(--green));}
+.bar-bat{background:linear-gradient(90deg,#991b1b,#f87171);}
+.bar-pit{background:linear-gradient(90deg,#1e40af,var(--blue));}
+.bar-ovr{background:linear-gradient(90deg,var(--gold2),var(--gold));}
+.bar-reg{background:linear-gradient(90deg,#1e4fa0,#ef4444);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.anim{animation:fadeUp .35s ease both;}
+</style>
+</head>
+<body>
+
+<div id="boot" onclick="boot()">
+  <div class="boot-scan"></div>
+  <div class="boot-logo">UIL <em>6A</em><br>MARCHING<br>INTEL</div>
+  <div class="boot-sub">Texas State Championships · Alamodome · 2025</div>
+  <div class="boot-press">▶ Click to Access Database</div>
+  <div class="boot-ver">v2025.11 · Franchise Intelligence</div>
+</div>
+
+<div id="app">
+  <nav class="nav">
+    <div class="nav-mark" onclick="goRoster()">UIL<span> 6A</span></div>
+    <div class="nav-sep"></div>
+    <div class="nav-crumb" id="crumb"><span class="here">All Finalists</span></div>
+    <div class="nav-back" id="backbtn" onclick="goRoster()">← Roster</div>
+  </nav>
+
+  <div id="roster">
+    <div class="roster-hdr">
+      <h1>2025 UIL Conference 6A</h1>
+      <div class="gold-rule"></div>
+      <div class="sub">State Marching Band Finals · Alamodome, San Antonio · Select a Program</div>
+    </div>
+    <div class="roster-grid" id="rgrid"></div>
+  </div>
+
+  <div id="profile">
+    <div class="hero" id="hero" data-n="">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <div class="hero-eye" id="h-eye"></div>
+          <div class="hero-name" id="h-name"></div>
+          <div class="hero-sub" id="h-sub"></div>
+          <div class="hero-show" id="h-show"></div>
+          <div class="hero-medals" id="h-medals"></div>
+        </div>
+        <div class="hero-right">
+          <div class="ovr-block">
+            <span class="ovr-num" id="h-ovr"></span>
+            <span class="ovr-lbl">Overall</span>
+          </div>
+          <div class="hero-badges">
+            <div id="h-devbadge" class="dev-pill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab on" onclick="swTab('ov',this)">Overview</div>
+      <div class="tab" onclick="swTab('sec',this)">Sections</div>
+      <div class="tab" onclick="swTab('dir',this)">Director</div>
+      <div class="tab" onclick="swTab('hist',this)">History</div>
+      <div class="tab" onclick="swTab('reg',this)">Region</div>
+      <div class="tab" onclick="swTab('ctx',this)">Context</div>
+    </div>
+
+    <div id="pov" class="pane on">
+      <div class="two-col">
+        <div>
+          <div class="sec-lbl">Special Ability</div>
+          <div id="ov-abil" class="anim"></div>
+          <div class="sec-lbl" style="margin-top:18px">Development Trajectory</div>
+          <div id="ov-dev" class="card-block anim dev-traj"></div>
+          <div class="sec-lbl" style="margin-top:18px">Sub-Traits</div>
+          <div id="ov-traits" class="traits-wrap anim"></div>
+        </div>
+        <div>
+          <div class="sec-lbl">Prelims vs Finals</div>
+          <div class="card-block anim">
+            <div id="ov-cmp"></div>
+            <div style="display:flex;gap:16px;margin-top:10px;">
+              <div style="display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;font-family:'Rajdhani',sans-serif;font-weight:600"><div style="width:14px;height:4px;background:var(--blue);border-radius:2px"></div>Prelims</div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;font-family:'Rajdhani',sans-serif;font-weight:600"><div style="width:14px;height:4px;background:var(--gold);border-radius:2px"></div>Finals</div>
+            </div>
+          </div>
+          <div class="sec-lbl" style="margin-top:18px">Weather & Crisis Adaptability</div>
+          <div id="ov-wx" class="card-block anim"></div>
+          <div class="sec-lbl" style="margin-top:18px">Section Snapshot</div>
+          <div class="card-block anim" id="ov-snap"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="psec" class="pane">
+      <div class="sec-lbl">Section Ratings — Click Any Section to Expand</div>
+      <div id="sec-grid" class="sec-grid"></div>
+    </div>
+
+    <div id="pdir" class="pane">
+      <div class="sec-lbl">Director Profile</div>
+      <div id="dir-content"></div>
+    </div>
+
+    <div id="phist" class="pane">
+      <div class="sec-lbl">Competition History</div>
+      <div id="hist-content"></div>
+    </div>
+
+    <div id="preg" class="pane">
+      <div class="sec-lbl">Regional Intelligence</div>
+      <div id="reg-content"></div>
+    </div>
+
+    <div id="pctx" class="pane">
+      <div class="sec-lbl">Program Context & Intelligence Report</div>
+      <div id="ctx-content"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// UTILITY
+// ═══════════════════════════════════════════════
+function ovrCls(n){return n>=95?'ovr-s':n>=88?'ovr-a':n>=80?'ovr-b':n>=72?'ovr-c':'ovr-d';}
+function tier(n){return n>=95?'S — Elite':n>=88?'A — Great':n>=80?'B — Solid':n>=72?'C — Average':'D — Developing';}
+function barCol(n){return n>=95?'var(--gold)':n>=88?'var(--blue)':n>=80?'var(--green)':n>=72?'var(--silver)':'var(--red)';}
+function pct(n){return Math.max(4,n)+'%';}
+
+// ═══════════════════════════════════════════════
+// BAND DATA
+// ═══════════════════════════════════════════════
+const BANDS=[
+
+/* ── 1. FLOWER MOUND ── */
+{id:0,rank:1,school:"Flower Mound HS",isd:"Lewisville ISD",city:"Flower Mound, TX",
+show:'"Textures and Tones" — Inspired by Yayoi Kusama · Dir. Brent Biskup',
+ovr:99,dev:"dev-legend",devLbl:"★ DYNASTY STATUS",
+prelims:1,finals:1,
+medals:[{t:"mg",l:"2025 UIL 6A State Champion"},{t:"mg",l:"2016 UIL 6A State Champion"},{t:"mboa",l:"2025 BOA Grand Nationals — 2nd Place"},{t:"mboa",l:"2025 BOA Super Regional — 1st (Tie)"},{t:"mboa",l:"BOA GN: Best Music + Best Visual Captions"}],
+ability:{icon:"🏆",name:"PEAK PERFORMANCE PROTOCOL",
+  rules:[
+    {lbl:"Type",val:"<strong>Passive · Always Active</strong>"},
+    {lbl:"Effect",val:"All section scores reach maximum achievable output in championship rounds. Show design compounds in scoring value from September through November."},
+    {lbl:"Bonus",val:"<strong>+6</strong> to Music caption in Finals rounds. <strong>+5</strong> to Visual caption when performing last in order. Caption wins compound."},
+    {lbl:"Trigger",val:"Activated automatically. This program is built to peak at the right moment — every season."}
+  ],badges:["ab-passive"]},
+devInfo:"<strong>DYNASTY STATUS — ACTIVE PEAK.</strong> Brent Biskup has constructed one of the most complete programs in modern Texas history. The 2025 season was their apex: UIL 6A State Champion, BOA Super Regional Co-Champion (first tie in competition history), and runner-up at BOA Grand Nationals — the highest Texas finish since Vandegrift's 2019 national title. Flower Mound also became the <em>first Texas band ever</em> to win the BOA Visual caption at Grand Nationals. No decline is visible on the horizon.",
+traits:[{l:"Dual Caption Award Winner",c:"tr-g"},{l:"First TX Visual Caption GN",c:"tr-g"},{l:"LISD Triple Threat",c:"tr-b"},{l:"Show Design Elite",c:"tr-b"},{l:"Deep Competitive Roster",c:"tr-n"},{l:"Clutch Championship Performer",c:"tr-c"}],
+sections:{
+  cg:{score:99,bar:"bar-cg",desc:"World-class. The iconic red bob-wig feature in their Yayoi Kusama-inspired show set a national standard. Guard movement, equipment design, and production integration are flawless.",subs:[{n:"Choreography",v:99},{n:"Equipment Work",v:98},{n:"Ensemble Alignment",v:99},{n:"Production Value",v:99}],detail:"The color guard has been a centerpiece of Flower Mound's championship identity. Under guard director Ian Lewis (formerly Kennesaw Mountain HS), the guard program performs at levels comparable to top-tier WGI World Class competitors. Their 2025 guard received the BOA Outstanding Visual Performance caption — a first for any Texas program."},
+  brs:{score:98,bar:"bar-brs",desc:"Music caption winner at BOA Grand Nationals. Exceptional blend, tone quality, and technical precision across all ranges. The brass ensemble operates as a complete unit.",subs:[{n:"Tone Quality",v:99},{n:"Intonation",v:98},{n:"Technique",v:97},{n:"Ensemble Blend",v:99}],detail:"Flower Mound's brass section is one of the cleanest and most expressive in the country. Director Brent Biskup's background in percussion has given him a unique appreciation for rhythmic precision in brass playing — the line's metric clarity is exceptional. In 2025, they tied for the music caption in BOA GN semifinals (a 4-way tie with Hebron, Marcus, and Avon — described as 'completely unheard of' by analysts)."},
+  ww:{score:99,bar:"bar-ww",desc:"Best woodwind ensemble in Texas 6A. Textured, layered writing perfectly executed. Musical color and articulation reflect the abstract visual theme of the Kusama-inspired show.",subs:[{n:"Tone Quality",v:98},{n:"Technical Facility",v:99},{n:"Ensemble Clarity",v:99},{n:"Musical Expression",v:98}],detail:"The woodwind section's ability to shift between rich, layered textures and razor-sharp articulations is the hallmark of Flower Mound's musical identity. Their writing — done in consultation with elite marching band arrangers — is designed to expose the woodwinds as a primary scoring vehicle, not a supporting role."},
+  bat:{score:97,bar:"bar-bat",desc:"World-class battery. Rhythmic precision that serves the show without overpowering. Inner-voice independence and dynamic range are exceptional.",subs:[{n:"Technical Precision",v:97},{n:"Timing & Unity",v:98},{n:"Musicality",v:96},{n:"Dynamic Range",v:97}],detail:"The Flower Mound battery operates with a concept-first philosophy — every note serves the show narrative. This approach earned the ensemble Outstanding Music Performance at BOA Grand Nationals, where the percussion section's restraint and musicality were cited by judges as exemplary."},
+  pit:{score:96,bar:"bar-pit",desc:"Richly layered electronics and keyboard writing complement the abstract color palette of the Kusama concept. Pit consistently supports without overwhelming.",subs:[{n:"Keyboard Technique",v:97},{n:"Electronics Integration",v:96},{n:"Ensemble Blend",v:95},{n:"Musical Support",v:97}],detail:"The front ensemble at Flower Mound is designed to create 'atmosphere and color' — aligning directly with the Yayoi Kusama visual concept of overwhelming sensory experience. Their synthesizer programming and layered keyboard work create a sonic environment that surrounds the audience."}
+},
+weather:{rain:95,heat:97,wind:93,cold:89,crisis:90},
+director:{name:"Brent Biskup",initials:"BB",colors:["#0c2461","#f5c518"],title:"Director of Bands — Flower Mound HS, Lewisville ISD",arch:"THE CRAFTSMAN",
+bio:"Brent Biskup has directed Flower Mound's program for over 17 years, cultivating a culture of meticulous show design and relentless seasonal development. His program philosophy centers on earned excellence — shows that grow meaningfully from August through November. Under his leadership, Flower Mound has been a BOA Grand Nationals finalist in 2014, 2017, 2021, and reached 2nd place in 2025 — the program's best finish and the highest by any Texas band in six years.",
+abil:{name:"SEASONAL ARC MASTERY",desc:"Every show Biskup programs is architected to score highest in November, not September. His meticulous approach to show design, caption alignment, and competitive scheduling means the band peaks precisely at state and nationals — not before."},
+stats:[{v:"17+ Yrs",l:"At FM HS"},{v:"2x UIL",l:"State Champion"},{v:"4x BOA GN",l:"Finalist"},{v:"2025",l:"GN Runner-Up"}]},
+history:[
+  {yr:"2025",evt:"UIL 6A State Championship",res:"1st 🥇",rc:"rg"},
+  {yr:"2025",evt:"BOA Grand Nationals",res:"2nd 🥈 + Music & Visual Captions",rc:"rs"},
+  {yr:"2025",evt:"BOA Super Regional (SA)",res:"1st — Tied with Hebron",rc:"rg"},
+  {yr:"2024",evt:"UIL 6A State Finals",res:"3rd 🥉",rc:"rb"},
+  {yr:"2023",evt:"UIL 6A State Finals",res:"4th",rc:"rbl"},
+  {yr:"2021",evt:"BOA Grand Nationals",res:"5th",rc:"rn"},
+  {yr:"2021",evt:"UIL 6A State Finals",res:"3rd 🥉",rc:"rb"},
+  {yr:"2016",evt:"UIL 6A State Championship",res:"1st 🥇",rc:"rg"},
+  {yr:"2014",evt:"BOA Grand Nationals",res:"Finalist",rc:"rbl"},
+],
+region:{name:"Lewisville ISD Corridor · Denton County",code:"UIL Region A · Area 10 (DFW North)",diff:99,
+info:"The single most competitive 6A marching corridor in Texas and arguably in the nation. Flower Mound, Hebron, and Marcus — three programs that are perennially ranked in the top 10 nationally — all compete through the same UIL area process. Every year, at least one of these programs risks elimination against another nationally ranked band just to advance to state.",
+rivals:[{n:"Hebron HS",note:"Same ISD · 2024 State Champion · Historic Super Regional tie"},{n:"Marcus HS",note:"Same ISD · 5-time GN Finalist · 4-way GN music caption tie 2025"}]},
+ctx:{
+  culture:"Flower Mound's competitive band exists within a larger two-band structure: the varsity Competition Band (selected by audition) and the Jaguar Band (non-varsity). This system allows the program to develop students systematically without sacrificing competitive integrity. The feeder system within LISD is elite.",
+  community:"The Flower Mound community rallied significantly around the 2025 program. Social media coverage of their BOA journey drew national attention, and their showing at Grand Nationals — 2nd place, first TX visual caption ever — was featured in regional news.",
+  looking:"With the same director, an intact design philosophy, and the feeder depth of Lewisville ISD, Flower Mound is positioned for continued championship contention. Their 2019-2025 arc is among the great program builds in Texas history.",
+  stats:[{v:"350+",l:"Band Members"},{v:"5 DMs",l:"Drum Majors"},{v:"4th GN",l:"Appearance '25"},{v:"1st TX",l:"BOA Visual Cap."}]
+}},
+
+/* ── 2. HEBRON ── */
+{id:1,rank:2,school:"Hebron HS",isd:"Lewisville ISD",city:"Carrollton, TX",
+show:'"Odyssey" · Director: Andy Sealy · 22+ Year Tenure',
+ovr:97,dev:"dev-super",devLbl:"★★ SUPERSTAR",
+prelims:2,finals:2,
+medals:[{t:"mg",l:"2024 UIL 6A State Champion"},{t:"mg",l:"2021 UIL 6A State Champion"},{t:"ms",l:"2025 UIL 6A Silver Medal"},{t:"mboa",l:"2023 BOA GN — 3rd + Best Music"},{t:"mboa",l:"Sudler Shield — World Class Excellence"},{t:"mboa",l:"BOA Class 4A Champion (2015)"}],
+ability:{icon:"🎺",name:"BRASS SUPREMACY",
+  rules:[
+    {lbl:"Type",val:"<strong>Passive · Always Active</strong>"},
+    {lbl:"Effect",val:"Music caption score receives maximum possible output in all competitive rounds. Hebron's brass section has won BOA Outstanding Music Performance in all three Grand Nationals appearances."},
+    {lbl:"Bonus",val:"<strong>+8</strong> to Music caption in all rounds. <strong>22 All-State</strong> qualifiers function as institutional depth insurance — personnel loss has minimal impact."},
+    {lbl:"Trigger",val:"Permanent. This program is structurally built to lead music captions. The Sudler Shield and 22 All-Staters in one class are the proof."}
+  ],badges:["ab-passive"]},
+devInfo:"<strong>ESTABLISHED SUPERSTAR — SLIGHT PLATEAU.</strong> Andy Sealy's program is the gold standard for institutional consistency. Two state championships (2021, 2024), three BOA Grand Nationals podium finishes, and the most All-State musicians of any 6A program in 2025 (22 qualifiers). Finishing runner-up to crosstown rival Flower Mound stings — but the program's DNA ensures it will never fall far. Classified as slight plateau only because they have not broken above 2nd place at state in two seasons.",
+traits:[{l:"22 All-Staters (2025)",c:"tr-g"},{l:"Sudler Shield Winner",c:"tr-g"},{l:"BOA Music Caption 3x",c:"tr-b"},{l:"350+ Roster",c:"tr-b"},{l:"22-Year Director Tenure",c:"tr-n"},{l:"Institutional Machine",c:"tr-c"}],
+sections:{
+  cg:{score:95,bar:"bar-cg",desc:"Strong, consistent guard program. Not Flower Mound's peer visually but firmly elite — consistent ensemble performance and reliable scoring.",subs:[{n:"Choreography",v:94},{n:"Equipment Work",v:95},{n:"Ensemble Alignment",v:96},{n:"Production Value",v:95}],detail:"Hebron's guard program is developed within the same culture of discipline that defines the brass section. Their guard prioritizes ensemble precision over individual showmanship — a philosophy that produces consistent scores across all competitive rounds."},
+  brs:{score:99,bar:"bar-brs",desc:"THE brass section in Texas 6A. Outstanding Music at BOA Grand Nationals in 2015, 2019, and 2023. Isolated inner-voice writing, tone quality, and ensemble precision are unmatched.",subs:[{n:"Tone Quality",v:99},{n:"Intonation",v:99},{n:"Technique",v:99},{n:"Ensemble Blend",v:99}],detail:"The Hebron brass section sets a national standard. HornRank analysts specifically cited their 'incredibly intricate design' and 'insanely isolated parts within each section' in their 2013 review — a description that still applies in 2025. The line produced 22 All-State musicians in the 2025 cycle, a number that is extraordinary by any metric."},
+  ww:{score:96,bar:"bar-ww",desc:"Exceptional woodwind ensemble. Perfectly balanced sound with excellent technical facility — supports and sometimes rivals the famous brass section.",subs:[{n:"Tone Quality",v:96},{n:"Technical Facility",v:97},{n:"Ensemble Clarity",v:96},{n:"Musical Expression",v:95}],detail:"Hebron's woodwind section benefits from the same All-State pipeline as the brass. With 22 All-State qualifiers, every section has exceptional individual talent. The woodwinds provide rich harmonic support that allows the brass to take melodic risks."},
+  bat:{score:97,bar:"bar-bat",desc:"Elite battery with outstanding musicality. Often the rhythmic anchor for Hebron's music caption wins. Powerful yet musically sensitive.",subs:[{n:"Technical Precision",v:97},{n:"Timing & Unity",v:98},{n:"Musicality",v:97},{n:"Dynamic Range",v:96}],detail:"The battery is the rhythmic foundation of one of the most music-dominant programs in the country. Their drumline is developed to serve the music — not to showcase — which results in exceptionally high musicality scores from judges."},
+  pit:{score:95,bar:"bar-pit",desc:"Professional-level front ensemble. Supports the brass-forward sound design with rich harmonic depth and tasteful electronics.",subs:[{n:"Keyboard Technique",v:96},{n:"Electronics Integration",v:94},{n:"Ensemble Blend",v:95},{n:"Musical Support",v:96}],detail:"The Hebron pit understands its role: support the brass. Their programming never competes with the brass section sonically — it frames and elevates it. This restraint is artistically sophisticated and contributes directly to their music caption dominance."}
+},
+weather:{rain:97,heat:95,wind:94,cold:91,crisis:89},
+director:{name:"Andy Sealy",initials:"AS",colors:["#7b1a1a","#e8b84b"],title:"Director of Bands — Hebron HS · 22+ Year Tenure",arch:"THE GENERAL",
+bio:"Andy Sealy (Texas Tech) has spent 22+ years building Hebron into a program that functions as its own institution. Prior to Hebron he directed at Randall HS (Amarillo) and Monterey HS (Lubbock). He served as TMEA President and Band Division Chair, and sits on the BOA Advisory Committee. His wife Karen is the Secondary Curriculum Director for LISD — making the Sealys among the most influential families in Texas music education. The program earned the TBA Exemplary High School Band designation under his leadership.",
+abil:{name:"INSTITUTIONAL ARCHITECT",desc:"Sealy has built a self-sustaining machine. The feeder program, culture, and alumni network generate consistent excellence without reinvention. 22 All-Staters in one class is not an accident — it is a system working as designed."},
+stats:[{v:"22+ Yrs",l:"At Hebron"},{v:"22 AS",l:"2025 All-State"},{v:"2x UIL",l:"Champion"},{v:"3x BOA",l:"GN Podium"}]},
+history:[
+  {yr:"2025",evt:"UIL 6A State Finals",res:"2nd 🥈",rc:"rs"},
+  {yr:"2025",evt:"BOA Super Regional (SA)",res:"1st — Tied with Flower Mound",rc:"rg"},
+  {yr:"2024",evt:"UIL 6A State Championship",res:"1st 🥇",rc:"rg"},
+  {yr:"2023",evt:"BOA Grand Nationals",res:"3rd + Outstanding Music 🎺",rc:"rb"},
+  {yr:"2023",evt:"UIL 6A State Finals",res:"3rd 🥉",rc:"rb"},
+  {yr:"2022",evt:"BOA Super Regional (SA)",res:"1st 🏆",rc:"rg"},
+  {yr:"2021",evt:"UIL 6A State Championship",res:"1st 🥇",rc:"rg"},
+  {yr:"2019",evt:"BOA Grand Nationals",res:"3rd + Outstanding Music 🎺",rc:"rb"},
+  {yr:"2015",evt:"BOA Grand Nationals",res:"3rd + Outstanding Music 🎺",rc:"rb"},
+  {yr:"2015",evt:"BOA Class 4A Championship",res:"1st 🏆",rc:"rg"},
+],
+region:{name:"Lewisville ISD Corridor · Denton County",code:"UIL Region A · Area 10 (DFW North) — Same as FM & Marcus",diff:99,
+info:"Hebron competes through the identical area as Flower Mound and Marcus. The LISD corridor houses three programs that are routinely top-10 nationally, all fighting for the same state qualification spots. The fact all three consistently advance to state finals speaks to the extraordinary depth of this ecosystem.",
+rivals:[{n:"Flower Mound HS",note:"Same ISD · 2025 State Champion · Historic Super Regional tie"},{n:"Marcus HS",note:"Same ISD · 5x GN Finalist · Silver 2023"}]},
+ctx:{culture:"Hebron's 350+ member band is led by five drum majors and approximately 30 student leaders. The program is structured as a leadership development organization that happens to compete in marching band. Andy Sealy's alignment with BOA leadership (he sits on their Advisory Committee) means Hebron shapes the national conversation around high school marching arts — not just participates in it.",
+community:"The Hebron band community is highly organized, with an active booster club and strong alumni network. The program received the Sudler Shield from the John Philip Sousa Foundation — one of only a small number of programs nationally to hold this designation recognizing 'Marching Bands of World Class Excellence.'",
+looking:"Until Flower Mound is dethroned, Hebron will be defined by their pursuit of that final gap. Their infrastructure — 22 All-Staters, a 22-year veteran director, Sudler Shield prestige — ensures they remain in the championship conversation indefinitely.",
+stats:[{v:"350+",l:"Members"},{v:"5 DMs",l:"Drum Majors"},{v:"22 AS",l:"All-Staters"},{v:"Sudler",l:"Shield"}]}},
+
+/* ── 3. VANDEGRIFT ── */
+{id:2,rank:3,school:"Vandegrift HS",isd:"Leander ISD",city:"Austin, TX",
+show:'"The Show Must Go On" · Competed after equipment trailer destroyed by train',
+ovr:95,dev:"dev-star",devLbl:"▲ BUILDING",
+prelims:3,finals:3,
+medals:[{t:"mg",l:"2023 UIL 6A State Champion"},{t:"mg",l:"2022 UIL 6A State Champion"},{t:"mb",l:"2025 UIL 6A Bronze Medal"},{t:"mboa",l:"2019 BOA Grand National Champion"},{t:"mpop",l:"5 Consecutive State Medals"}],
+ability:{icon:"🚂",name:"LOCKED IN",
+  rules:[
+    {lbl:"Type",val:"<strong>Passive · Always Active</strong>"},
+    {lbl:"Effect",val:"Severe weather conditions, equipment loss, transportation emergencies, and pre-competition crises do <strong>not</strong> reduce any section performance scores. External disruptions are completely negated."},
+    {lbl:"Bonus",val:"<strong>+10</strong> to all section scores when adverse conditions are active. Crisis Rating is permanently set to <strong>99</strong>. Equipment loss does not trigger a performance penalty."},
+    {lbl:"Trigger",val:"Proven November 3, 2025: Union Pacific freight train destroyed Vandegrift's equipment trailer hours before state prelims. They borrowed instruments from rivals and earned 3rd. The culture was already there. The train just revealed it."}
+  ],badges:["ab-passive"]},
+devInfo:"<strong>BUILDING — POST-DYNASTY TRANSITION.</strong> Director Jarrett Lipman is in only his 2nd year, inheriting a 2-time defending champion program from Jeremy Spicer. The train crash at the 2025 state competition — which destroyed marimbas, vibraphones, bells, timpani, microphones, and brass instruments — became the defining moment of the program's character. Students performed borrowed instruments at 9:15 PM that night and earned bronze. Vandegrift has now medaled at state for 5 consecutive years. With culture this strong and a young director building on a dynastic foundation, the trajectory is clearly upward.",
+traits:[{l:"Train Crash — Still Medaled",c:"tr-r"},{l:"LOCKED IN · Crisis = 99",c:"tr-c"},{l:"5 Consecutive State Medals",c:"tr-g"},{l:"BOA 2019 National Champion",c:"tr-g"},{l:"Dynasty Legacy",c:"tr-p"},{l:"Community Rallied 2025",c:"tr-n"}],
+sections:{
+  cg:{score:94,bar:"bar-cg",desc:"Historically elite. Vandegrift pioneered the 'vision dance company' hybrid guard model. Strong in 2025 — the guard was not affected by the train crash equipment loss.",subs:[{n:"Choreography",v:95},{n:"Equipment Work",v:93},{n:"Ensemble Alignment",v:94},{n:"Production Value",v:96}],detail:"The Vandegrift guard program is one of the most celebrated in Texas history. They invented (or popularized) the Vision Dance Company model — a hybrid color guard and dance ensemble that has since been adopted and imitated by programs statewide. In 2025, with borrowed brass instruments on stage, the guard was the section least affected by the crisis and performed at near-peak levels."},
+  brs:{score:93,bar:"bar-brs",desc:"Strong. Some borrowed instruments in finals resulted in a minor reduction in peak output — but the ensemble sound remained elite.",subs:[{n:"Tone Quality",v:92},{n:"Intonation",v:93},{n:"Technique",v:94},{n:"Ensemble Blend",v:93}],detail:"Vandegrift's brass section traditionally operates at the highest level. In 2025, several brass instruments were lost or damaged in the train crash, and some players performed with borrowed instruments from Reagan, Johnson, and Flower Mound. That they still scored in the top 3 brass-wise is a testament to the depth of the program's training."},
+  ww:{score:96,bar:"bar-ww",desc:"The strongest individual section in 2025. Woodwinds were the least impacted by the train crash and performed at near-championship levels.",subs:[{n:"Tone Quality",v:97},{n:"Technical Facility",v:96},{n:"Ensemble Clarity",v:96},{n:"Musical Expression",v:97}],detail:"Vandegrift's woodwind section has historically been an elite scoring caption. In 2025, because the train crash primarily damaged percussion and brass equipment (marimbas, vibraphones, bells, timpani), the woodwind section performed fully equipped. Their output was exceptional — possibly the reason the band still earned 3rd despite the chaos."},
+  bat:{score:97,bar:"bar-bat",desc:"The heartbeat of the Vandegrift program. Even with limited gear, the battery performed at elite levels. Historically dominant drumline.",subs:[{n:"Technical Precision",v:98},{n:"Timing & Unity",v:97},{n:"Musicality",v:97},{n:"Dynamic Range",v:96}],detail:"The Vandegrift battery program is one of the most storied in Texas. Even in 2025, when the drum line lost some equipment to the train crash, their execution was elite. The battery's training is so deeply embedded that external disruptions have minimal effect on their output — which is exactly what 'LOCKED IN' means."},
+  pit:{score:78,bar:"bar-pit",desc:"⚠️ Significantly impacted by train crash. Lost marimbas, vibraphones, bells, and timpani. Performed with borrowed instruments in both prelims and finals.",subs:[{n:"Keyboard Technique",v:80},{n:"Electronics Integration",v:75},{n:"Ensemble Blend",v:77},{n:"Musical Support",v:79}],detail:"The front ensemble took the biggest hit from the train crash. Director Jarrett Lipman lost marimbas, vibraphones, bells, timpani, several microphones, and auxiliary percussion. The San Antonio Fire Department helped unload the wreckage, and rival band directors (Reagan's Brett Nelson, Johnson's Robert Lozano) donated instruments. Performing with unfamiliar instruments on the state stage and still scoring top-3 overall is extraordinary."}
+},
+weather:{rain:97,heat:94,wind:95,cold:88,crisis:99},
+director:{name:"Jarrett Lipman",initials:"JL",colors:["#1a2a5e","#f97316"],title:"Director of Bands — Vandegrift HS, Leander ISD (Year 2)",arch:"THE RESILIENT LEADER",
+bio:"In only his second year at Vandegrift, Jarrett Lipman confronted one of the most extraordinary crises in Texas marching band history. With students at the Alamodome, he drove to the train crash site, coordinated with SAPD and SAFD, reached out to competing directors for equipment loans, and held everything together with calm professionalism. His statement — 'When things are at their worst, leaders have to be at their best' — was widely cited in post-competition media. He maintains the cultural standards set by former director Jeremy Spicer, while building his own identity with the program.",
+abil:{name:"CALM IN THE CHAOS",desc:"When external crises occur, Lipman's measured leadership style prevents organizational breakdown. His 2025 crisis response is now studied as a model of emergency management in a high-stakes competitive setting."},
+stats:[{v:"Yr 2",l:"At Vandegrift"},{v:"5x",l:"State Medals (Program)"},{v:"GN '19",l:"National Champion"},{v:"Crisis",l:"Rating: 99"}]},
+history:[
+  {yr:"2025",evt:"UIL 6A State Finals (post-train crash)",res:"3rd 🥉 ⭐",rc:"rb"},
+  {yr:"2024",evt:"UIL 6A State Finals",res:"2nd 🥈",rc:"rs"},
+  {yr:"2023",evt:"UIL 6A State Championship",res:"1st 🥇",rc:"rg"},
+  {yr:"2022",evt:"UIL 6A State Championship",res:"1st 🥇",rc:"rg"},
+  {yr:"2021",evt:"UIL 6A State Finals",res:"2nd 🥈",rc:"rs"},
+  {yr:"2019",evt:"BOA Grand Nationals",res:"1st 🏆 National Champion",rc:"rg"},
+  {yr:"2019",evt:"UIL 6A State Finals",res:"3rd 🥉",rc:"rb"},
+],
+region:{name:"Leander ISD · Austin North Corridor",code:"UIL Region D · Area — Central Texas",diff:95,
+info:"Vandegrift navigates one of Texas's most elite central Texas clusters. Leander ISD alone contains two state-level 6A programs (Vandegrift and Vista Ridge). Cedar Ridge (Round Rock ISD) is a consistent state medalist in the same area. The Austin-to-Georgetown corridor is second only to DFW for 6A marching depth.",
+rivals:[{n:"Vista Ridge HS",note:"Same Leander ISD · 12 All-Staters · Rapidly rising"},{n:"Cedar Ridge HS",note:"Round Rock ISD · 2022 state bronze medalist"}]},
+ctx:{culture:"Vandegrift's program culture is built on the premise that adversity reveals character. The 2025 train crash was not the first time the program faced pressure — it was the first time the pressure was literally delivered by a freight train. The response revealed a community and program that had internalized every lesson Lipman had taught about resilience.",
+community:"Following the train crash, the band community's response became a national story. Fellow competing programs (Reagan, Johnson, Flower Mound) loaned instruments without hesitation. SAFD and SAPD helped unload the wreckage. Principal Charlie Little and the school community organized rapidly. The story was covered nationally.",
+looking:"Lipman is in year 2 of what should be a long tenure. The program's infrastructure — BOA GN champion pedigree, 5 consecutive medals, a strong feeder system within Leander ISD — positions Vandegrift for another state title run within 2-3 seasons.",
+stats:[{v:"5x",l:"Consec. Medals"},{v:"2x",l:"State Champ (22-23)"},{v:"'19",l:"Natl Champion"},{v:"99",l:"Crisis Rating"}]}},
+
+/* ── 4. MARCUS ── */
+{id:3,rank:4,school:"Marcus HS",isd:"Lewisville ISD",city:"Flower Mound, TX",
+show:'"Music of Hozier" · Director: Jeffrey D. Jones',
+ovr:93,dev:"dev-super",devLbl:"★★ SUPERSTAR",
+prelims:4,finals:4,
+medals:[{t:"ms",l:"2023 UIL 6A Silver Medal"},{t:"mb",l:"2021 UIL 6A Bronze Medal"},{t:"mboa",l:"2025 BOA GN — 7th Place"},{t:"mboa",l:"2025 BOA GN Semis — 4-Way Music Caption Tie (Historic)"},{t:"mboa",l:"5-Time BOA Grand Nationals Finalist"}],
+ability:{icon:"🥁",name:"PERCUSSION ARCHITECTURE",
+  rules:[
+    {lbl:"Type",val:"<strong>Passive · Always Active</strong>"},
+    {lbl:"Effect",val:"Battery and pit sections operate at national championship-level output regardless of competitive context. Percussion caption scores receive maximum performance bonus in all rounds."},
+    {lbl:"Bonus",val:"Battery: permanent <strong>+7</strong> to score. Music caption at BOA: eligible for caption tie with national champions. Kennan Wylie tenure (30+ years, 11 PASIC titles) = institutionalized percussion excellence."},
+    {lbl:"Trigger",val:"Permanent. The 4-way music caption tie at BOA Grand Nationals semifinals (with Avon — national champion, Carmel, and Flower Mound) was described as 'completely unheard of' by analysts. That is this ability in action."}
+  ],badges:["ab-passive"]},
+devInfo:"<strong>ESTABLISHED SUPERSTAR — CONSISTENT CONTENDER.</strong> Jeffrey D. Jones (since 2018) has built on Marcus's legacy of 5 state titles into a reliable top-5 national machine. Their 7th-place BOA Grand Nationals finish in 2025 and the historic 4-way music caption tie in semifinals demonstrates elite-level ceiling. The program benefits from the most experienced percussion staff in Texas — Kennan Wylie has been at Marcus for 30+ years.",
+traits:[{l:"11x PASIC Championships",c:"tr-g"},{l:"Historic 4-Way GN Caption Tie",c:"tr-g"},{l:"5-Time GN Finalist",c:"tr-b"},{l:"230-Member Roster",c:"tr-b"},{l:"Kennan Wylie (30+ Yrs)",c:"tr-n"},{l:"LISD Triple Threat",c:"tr-c"}],
+sections:{
+  cg:{score:90,bar:"bar-cg",desc:"Strong guard with excellent contemporary design. John Leonard's guard program tells visual stories that integrate tightly with the musical narrative.",subs:[{n:"Choreography",v:91},{n:"Equipment Work",v:90},{n:"Ensemble Alignment",v:90},{n:"Production Value",v:91}],detail:"Marcus's color guard is a strong scoring caption that benefits from strong drill design (the overall visual package is one of the program's strengths). John Leonard has built a guard program that avoids flashiness for its own sake — every choice serves the show concept."},
+  brs:{score:92,bar:"bar-brs",desc:"Music caption tied for best at BOA GN semifinals 2025. Elite tone and inner-voice separation — historically dominant in this area.",subs:[{n:"Tone Quality",v:93},{n:"Intonation",v:92},{n:"Technique",v:92},{n:"Ensemble Blend",v:93}],detail:"The Marcus brass section tied for the BOA GN semifinal music caption in 2025 alongside three of the best programs in the country. Their Hozier-inspired show required a versatile brass section that could handle both pop-music accessibility and classical sophistication — and they delivered both."},
+  ww:{score:93,bar:"bar-ww",desc:"Excellent woodwind section. The Hozier musical palette suits their rich lower register and crisp upper woodwind articulation.",subs:[{n:"Tone Quality",v:92},{n:"Technical Facility",v:94},{n:"Ensemble Clarity",v:93},{n:"Musical Expression",v:93}],detail:"Marcus's woodwind section has benefited significantly from Jones' arrival and from the same All-State pipeline that feeds the brass. The woodwinds are a primary scoring caption — not a supporting role."},
+  bat:{score:98,bar:"bar-bat",desc:"ELITE — one of the best batteries in the nation. Kennan Wylie's 30-year tenure has produced 11 PASIC championships and multiple Midwest Clinic appearances. A national benchmark.",subs:[{n:"Technical Precision",v:99},{n:"Timing & Unity",v:98},{n:"Musicality",v:98},{n:"Dynamic Range",v:97}],detail:"Kennan Wylie has directed percussion at Marcus for over 30 years. His résumé is extraordinary: 11 PASIC Marching Percussion Festival championships, 6 Midwest Clinic appearances, and collaborative performances with Dave Weckl, Steve Smith, Gregg Bissonette, and other legends. The Marcus battery is routinely cited as a national standard-setter."},
+  pit:{score:94,bar:"bar-pit",desc:"World-class pit. Excellent keyboard voicing and electronics integration complement the battery's dominance.",subs:[{n:"Keyboard Technique",v:95},{n:"Electronics Integration",v:94},{n:"Ensemble Blend",v:94},{n:"Musical Support",v:95}],detail:"The Marcus front ensemble benefits from the same Wylie philosophy that governs the battery — serve the music, serve the show. Their keyboard writing is sophisticated and their electronics programming is tasteful. The pit and battery function as one seamlessly connected unit."}
+},
+weather:{rain:88,heat:91,wind:87,cold:84,crisis:83},
+director:{name:"Jeffrey D. Jones",initials:"JJ",colors:["#7b1a2a","#9aa5be"],title:"Director of Bands — Marcus HS, Lewisville ISD · Since 2018",arch:"THE INNOVATOR",
+bio:"Jeffrey D. Jones (Texas Tech, UNT) came to Marcus from 12 years at North Mesquite HS. He also runs 'Jones Leadership Consulting' and 'Maestros in Minivans' — peer leadership initiatives for student musicians. His leadership-first philosophy produces extraordinary young people who happen to also be elite performers. His partnership with 30-year percussion legend Kennan Wylie is one of the greatest staff relationships in Texas band history.",
+abil:{name:"CULTURE OVER TROPHY",desc:"Jones builds the culture; the trophies follow. His leadership consulting background means Marcus students understand leadership, accountability, and teamwork at a depth that compounds over multiple seasons."},
+stats:[{v:"Since '18",l:"At Marcus"},{v:"Silver",l:"2023 State"},{v:"7th BOA",l:"GN 2025"},{v:"11x",l:"PASIC Titles"}]},
+history:[
+  {yr:"2025",evt:"UIL 6A State Finals",res:"4th",rc:"rbl"},
+  {yr:"2025",evt:"BOA Grand Nationals",res:"7th",rc:"rn"},
+  {yr:"2025",evt:"BOA GN Semis Music Caption",res:"4-way tie (historic!)",rc:"rg"},
+  {yr:"2023",evt:"UIL 6A State Finals",res:"2nd 🥈",rc:"rs"},
+  {yr:"2021",evt:"UIL 6A State Finals",res:"3rd 🥉",rc:"rb"},
+  {yr:"2021",evt:"BOA Grand Nationals",res:"6th",rc:"rn"},
+  {yr:"2021",evt:"BOA Super Regional",res:"7th",rc:"rm"},
+  {yr:"2017",evt:"BOA Grand Nationals",res:"4th",rc:"rbl"},
+],
+region:{name:"Lewisville ISD Corridor · Denton County",code:"UIL Region A · Area 10 — Same as FM & Hebron",diff:99,
+info:"Marcus competes through the same brutal area as Flower Mound and Hebron — three programs that are simultaneously top-10 nationally fighting for the same UIL slots. The LISD corridor is the hardest area in Texas, period.",
+rivals:[{n:"Flower Mound HS",note:"Same ISD · 2025 State Champion"},{n:"Hebron HS",note:"Same ISD · 2024 State Champion · 22 All-Staters"}]},
+ctx:{culture:"Marcus has a 230-member competitive band selected through an audition process. A separate non-varsity band exists for developing students. Jones' leadership consulting background infuses the program with a culture where students are constantly taught how to lead themselves and each other.",
+community:"The Marcus band has a legendary reputation in the Lewisville/Flower Mound community. The program's history of national recognition — five state titles, five Grand Nationals finals — creates enormous community investment and a strong booster organization.",
+looking:"The 4-way music caption tie at BOA Grand Nationals semifinals is a preview of what Marcus can achieve with continued development. If they close the gap in visual performance, a state championship run is realistic within the next 2 seasons.",
+stats:[{v:"230",l:"Competitive Band"},{v:"5x",l:"State Champion (hist.)"},{v:"11x",l:"PASIC Champs"},{v:"5x",l:"BOA GN Finals"}]}},
+
+/* ── 5. THE WOODLANDS ── */
+{id:4,rank:5,school:"The Woodlands HS",isd:"Conroe ISD",city:"The Woodlands, TX",
+show:'"Hi-Fi" — Music of Esquivel, Raymond Scott & more · Dir. Carter Frederick',
+ovr:91,dev:"dev-steady",devLbl:"◆ ESTABLISHED",
+prelims:6,finals:5,
+medals:[{t:"mboa",l:"2013 BOA Grand National Champion"},{t:"mboa",l:"12x BOA Grand Nationals Finalist — Most of Any TX Band"},{t:"mboa",l:"Sudler Flag (2004) + Sudler Shield (2009 & 2018)"},{t:"mboa",l:"2025 BOA Grand Nationals Finalist"},{t:"mpop",l:"WGI World Class Finals — First in School History (2025)"}],
+ability:{icon:"🌲",name:"GRAND NATIONAL DNA",
+  rules:[
+    {lbl:"Type",val:"<strong>Passive · Always Active</strong>"},
+    {lbl:"Effect",val:"12 BOA Grand Nationals appearances — more than any other Texas program. Championship pedigree creates institutional confidence that does not degrade under pressure."},
+    {lbl:"Bonus",val:"<strong>+5</strong> to all section scores at any BOA national-level competition. Sudler Shield status = permanent institutional prestige modifier. Percussion: Andy Salmon (25+ years) provides a <strong>+4</strong> bonus to battery and pit scores."},
+    {lbl:"Trigger",val:"Permanent. Also: WGI World Class Finals appearance in 2025 (first in school history) demonstrates cross-disciplinary excellence that feeds marching program development."}
+  ],badges:["ab-passive"]},
+devInfo:"<strong>ESTABLISHED — STEADY WITH SLIGHT DOWNWARD TREND FROM PEAK.</strong> Carter Frederick (since 2022) inherited the 2013 BOA Grand National Champion program. Under his direction, The Woodlands has maintained top-5 state finishes and returned to BOA Grand Nationals. However, the program has not approached the championship peaks of the early 2010s. Still one of the most prestigious programs in Texas — just measured against an impossibly high internal standard.",
+traits:[{l:"2013 BOA National Champion",c:"tr-g"},{l:"12x BOA GN Finalist",c:"tr-g"},{l:"Sudler Flag & Shield",c:"tr-b"},{l:"WGI World Finalist 2025",c:"tr-c"},{l:"2x Midwest Clinic Featured",c:"tr-p"},{l:"Blue Ribbon School",c:"tr-n"}],
+sections:{
+  cg:{score:92,bar:"bar-cg",desc:"Strong guard under Cyndi Robbins. WGI world finalist experience in 2025 elevates the guard's technical capabilities. Consistent scoring caption.",subs:[{n:"Choreography",v:92},{n:"Equipment Work",v:93},{n:"Ensemble Alignment",v:91},{n:"Production Value",v:93}],detail:"The Woodlands' guard benefited in 2025 from their winter guard program's WGI World Class Finals appearance — the first in school history. That elite WGI environment raised the technical standard of their marching guard program significantly. Coordinator Cyndi Robbins manages both programs, creating direct technical crossover."},
+  brs:{score:89,bar:"bar-brs",desc:"Solid brass with good ensemble sound. The Hi-Fi retro-future concept suited their tonal strengths. Not the top caption but reliably strong.",subs:[{n:"Tone Quality",v:90},{n:"Intonation",v:89},{n:"Technique",v:88},{n:"Ensemble Blend",v:88}],detail:"The Woodlands' brass section has historically been a strong scoring caption — they won Outstanding Music at their 2013 BOA Grand National Championship. In 2025, the Hi-Fi show's Esquivel and Raymond Scott vocabulary fit their tonal palette well, though they are not operating at the level that won the national title."},
+  ww:{score:90,bar:"bar-ww",desc:"Competent and musically educated woodwind section. Wind Ensemble at Midwest Clinic creates concert excellence that transfers to marching.",subs:[{n:"Tone Quality",v:91},{n:"Technical Facility",v:90},{n:"Ensemble Clarity",v:90},{n:"Musical Expression",v:89}],detail:"The Woodlands' concert band program is nationally recognized — their Wind Ensemble was featured at the Midwest International Band & Orchestra Clinic twice. That concert-level musical education transfers directly to the marching woodwind section's sophistication."},
+  bat:{score:95,bar:"bar-bat",desc:"ELITE — Andy Salmon's 25-year tenure has produced a consistently national-caliber battery. The 2013 national championship battery still defines the program's percussion identity.",subs:[{n:"Technical Precision",v:96},{n:"Timing & Unity",v:95},{n:"Musicality",v:95},{n:"Dynamic Range",v:94}],detail:"Andy Salmon has been the percussion director at The Woodlands for 25+ years. His program won Outstanding Music at the 2013 BOA Grand National Championship, and his battery has been a consistent national finalist. TWHS's percussion studio was featured at the 2014 PASIC International Clinic — a singular achievement."},
+  pit:{score:91,bar:"bar-pit",desc:"Excellent front ensemble. The Hi-Fi concept's retro-future sonic palette was particularly well-suited to keyboard and electronics writing.",subs:[{n:"Keyboard Technique",v:92},{n:"Electronics Integration",v:90},{n:"Ensemble Blend",v:92},{n:"Musical Support",v:91}],detail:"The Woodlands' front ensemble is one of the most musically sophisticated in Texas. Their programming for the Hi-Fi show drew on mid-century Esquivel and Raymond Scott vocabulary — requiring technical versatility and tonal refinement that the pit delivered convincingly."}
+},
+weather:{rain:91,heat:94,wind:89,cold:86,crisis:83},
+director:{name:"Carter Frederick",initials:"CF",colors:["#7b0000","#f5f5f5"],title:"Director of Bands — The Woodlands HS, Conroe ISD · Since 2022",arch:"THE LEGACY KEEPER",
+bio:"Carter Frederick (University of Houston) previously served 9 years at Jersey Village HS within Cy-Fair ISD. In his first year at The Woodlands (2022), he led the band to 1st at BOA North Houston Regional, 2nd at BOA Super Regional, 1st at UIL Region F, and 4th at state — demonstrating immediate impact. He works alongside 25-year percussion legend Andy Salmon and guard coordinator Cyndi Robbins.",
+abil:{name:"INSTANT CREDIBILITY",desc:"Frederick demonstrated in year one that he could maintain the institutional standard of the 2013 national champion program. His ability to step into a high-expectation environment and immediately compete at the elite level is a rare quality."},
+stats:[{v:"Since '22",l:"At Woodlands"},{v:"12x",l:"BOA GN Finals"},{v:"GN '13",l:"National Champion"},{v:"WGI",l:"World Finalist '25"}]},
+history:[
+  {yr:"2025",evt:"UIL 6A State Finals",res:"5th (↑ from Prelims 6th)",rc:"rn"},
+  {yr:"2025",evt:"BOA Grand Nationals",res:"Finals",rc:"rbl"},
+  {yr:"2024",evt:"UIL 6A State Finals",res:"5th",rc:"rn"},
+  {yr:"2023",evt:"BOA Grand Nationals",res:"5th",rc:"rn"},
+  {yr:"2023",evt:"UIL 6A State Finals",res:"6th",rc:"rn"},
+  {yr:"2022",evt:"UIL 6A State Finals",res:"4th",rc:"rbl"},
+  {yr:"2022",evt:"BOA Super Regional",res:"2nd 🥈",rc:"rs"},
+  {yr:"2022",evt:"BOA North Houston Regional",res:"1st 🏆",rc:"rg"},
+  {yr:"2013",evt:"BOA Grand National Championship",res:"1st 🏆 National Champion",rc:"rg"},
+],
+region:{name:"Conroe ISD · North Houston Corridor",code:"UIL Region F — North Houston",diff:88,
+info:"The Woodlands operates in the North Houston regional, which features programs like Bridgeland, College Park (same district), and Tomball Memorial. While not as deep as the DFW corridor, this region has produced multiple national finalists and consistently sends competitive programs to state.",
+rivals:[{n:"Bridgeland HS",note:"Cy-Fair ISD · competitive area rival"},{n:"College Park HS",note:"Same Conroe ISD · district rival"}]},
+ctx:{culture:"The Woodlands is a nationally recognized academic institution as well — ranked among America's top 500 schools and receiving an 'A' rating from TEA in 2025. This academic culture creates a student population that is disciplined, goal-oriented, and intellectually engaged with their music — which directly benefits the band program's development.",
+community:"The Woodlands community is deeply invested in its fine arts programs. The band receives significant support from a strong booster organization and benefits from being in one of Texas's most affluent and civic-minded communities.",
+looking:"The program's WGI World Class Finals appearance in 2025 suggests Frederick is successfully cross-pollinating between the marching and indoor programs. If this integration continues, a return to top-4 state finishes is realistic.",
+stats:[{v:"12x",l:"BOA GN Finals"},{v:"25 Yrs",l:"Andy Salmon"},{v:"'04 '09 '18",l:"Sudler Awards"},{v:"Midwest",l:"Clinic 2x"}]}},
+
+/* ── 6. VISTA RIDGE ── */
+{id:5,rank:6,school:"Vista Ridge HS",isd:"Leander ISD",city:"Cedar Park, TX",
+show:'"Perfect Imperfections" · Drill: Peter Beckhart (Blue Devils WC designer)',
+ovr:89,dev:"dev-rising",devLbl:"▲▲ RAPIDLY RISING",
+prelims:7,finals:6,
+medals:[{t:"mboa",l:"2021 BOA Grand Nationals Finalist"},{t:"mboa",l:"2025 BOA Super Regional — 9th Place"},{t:"mpop",l:"2025 Texas Marching Classic — 2nd + Outstanding Percussion & Visual"},{t:"mpop",l:"2025 Midwest Clinic — Wind Ensemble Featured"}],
+ability:{icon:"⚡",name:"ACADEMIC EXCELLENCE COMPOUNDING",
+  rules:[
+    {lbl:"Type",val:"<strong>Passive · Escalating</strong>"},
+    {lbl:"Effect",val:"Concert-band level discipline, applied to marching context, produces execution scores that exceed what the program's age and competitive history would suggest."},
+    {lbl:"Bonus",val:"<strong>+6</strong> to Brass and Woodwind section scores. 12 All-State musicians create a deep talent pool. Peter Beckhart (Blue Devils World Champion designer) provides <strong>+8</strong> to visual caption."},
+    {lbl:"Trigger",val:"Escalating — improves each season as Robert Herrings III builds the program's marching infrastructure to match the already-elite concert program. Move from prelims 7th to finals 6th is this ability engaging."}
+  ],badges:["ab-passive","ab-cond"]},
+devInfo:"<strong>RAPIDLY RISING — NEW DIRECTOR ERA.</strong> Robert Herrings III — cited by the TxBands community as a 'middle school concert band king' — has brought elite academic discipline and concert-level musical standards to Vista Ridge. The Wind Ensemble performed at the 2025 Midwest International Band & Orchestra Clinic (2nd appearance). They produced 12 All-State musicians. Their drill designer Peter Beckhart helped the Blue Devils win a World Championship. Every signal points upward.",
+traits:[{l:"Beckhart Drill Design",c:"tr-g"},{l:"12 All-Staters 2025",c:"tr-g"},{l:"Midwest Clinic 2025",c:"tr-b"},{l:"Outstanding Percussion",c:"tr-r"},{l:"2021 BOA GN Finalist",c:"tr-p"},{l:"Moved Up Prelims → Finals",c:"tr-c"}],
+sections:{
+  cg:{score:87,bar:"bar-cg",desc:"Strong and improving guard. Outstanding Visual at Texas Marching Classic. Beckhart's visual design elevates the entire guard's integration with the drill.",subs:[{n:"Choreography",v:88},{n:"Equipment Work",v:87},{n:"Ensemble Alignment",v:87},{n:"Production Value",v:88}],detail:"Vista Ridge's guard has been developing rapidly under the new director era. The Outstanding Visual Performance award at Texas Marching Classic (a high-profile early-season competition) demonstrated that their guard is performing above what the UIL State Finals result (6th) suggests."},
+  brs:{score:94,bar:"bar-brs",desc:"One of Vista Ridge's strongest captions. Concert-band discipline shows clearly in the brass section's tone quality and ensemble blend.",subs:[{n:"Tone Quality",v:94},{n:"Intonation",v:95},{n:"Technique",v:94},{n:"Ensemble Blend",v:93}],detail:"27 region band members and 12 All-State qualifiers fuel a brass section that operates with conservatory-level musical awareness. Herrings' concert band background means brass fundamentals are enforced at a level that many marching programs don't prioritize — and the scores reflect it."},
+  ww:{score:93,bar:"bar-ww",desc:"A program hallmark. Concert excellence transfers directly. 10 of the 12 All-State musicians are in the wind section.",subs:[{n:"Tone Quality",v:94},{n:"Technical Facility",v:93},{n:"Ensemble Clarity",v:93},{n:"Musical Expression",v:92}],detail:"The woodwind section at Vista Ridge is the direct beneficiary of Herrings' concert band philosophy. Their Wind Ensemble's Midwest Clinic appearances reflect a musical standard that elevates every wind player in the program — including those marching. This is the section most likely to be the program's primary scoring caption going forward."},
+  bat:{score:91,bar:"bar-bat",desc:"Outstanding Percussion at Texas Marching Classic. The battery demonstrates the same precision that Herrings demands in the concert setting.",subs:[{n:"Technical Precision",v:92},{n:"Timing & Unity",v:91},{n:"Musicality",v:91},{n:"Dynamic Range",v:90}],detail:"The battery's Outstanding Percussion award at Texas Marching Classic was a statement performance. Herrings' concert-first philosophy has influenced the percussion section's musicality — their drumline plays with musical awareness that is uncommon at this level."},
+  pit:{score:88,bar:"bar-pit",desc:"Solid front ensemble with room to grow as the program's marching infrastructure continues developing.",subs:[{n:"Keyboard Technique",v:89},{n:"Electronics Integration",v:87},{n:"Ensemble Blend",v:88},{n:"Musical Support",v:88}],detail:"The pit at Vista Ridge is developing rapidly. Their keyboard technique is strong — a direct result of the concert program's emphasis on individual musicianship. As the program's marching identity continues to solidify under Herrings, expect the pit to become a more dominant caption."}
+},
+weather:{rain:85,heat:87,wind:83,cold:80,crisis:78},
+director:{name:"Robert Herrings III",initials:"RH",colors:["#1a5e2a","#e8b84b"],title:"Director of Bands — Vista Ridge HS, Leander ISD",arch:"THE ARCHITECT",
+bio:"Robert Herrings III is a nationally recognized concert band specialist. The TxBands community specifically cited him as a 'middle school concert band king' before his arrival at Vista Ridge. His feeder schools (Henry and Stiles MS) have collectively performed at the Midwest Clinic six times. The Vista Ridge Wind Ensemble performed at Midwest 2025 — their second clinic appearance. He brings world-class design support through Peter Beckhart (Blue Devils) and a culture of academic excellence that his students carry into the marching context.",
+abil:{name:"CONCERT-TO-MARCHING CROSSOVER",desc:"Herrings' ability to translate elite concert-level musical discipline into marching execution is his defining capability. His programs score above their competitive age because the musical fundamentals are so deeply embedded."},
+stats:[{v:"12 AS",l:"All-Staters '25"},{v:"Midwest",l:"Clinic '25"},{v:"GN Fin.",l:"BOA 2021"},{v:"9th",l:"Super Regional '25"}]},
+history:[
+  {yr:"2025",evt:"UIL 6A State Finals",res:"6th (↑ from Prelims 7th)",rc:"rn"},
+  {yr:"2025",evt:"BOA Super Regional",res:"9th",rc:"rbl"},
+  {yr:"2025",evt:"Texas Marching Classic",res:"2nd + Outstanding Percussion & Visual",rc:"rs"},
+  {yr:"2025",evt:"Midwest Clinic — Wind Ensemble",res:"Featured Ensemble (2nd appearance)",rc:"rg"},
+  {yr:"2024",evt:"UIL 6A State Finals",res:"4th",rc:"rbl"},
+  {yr:"2023",evt:"UIL 6A State Finals",res:"5th",rc:"rn"},
+  {yr:"2021",evt:"BOA Grand Nationals",res:"Finalist",rc:"rbl"},
+],
+region:{name:"Leander ISD · Central Texas Cluster",code:"UIL Region D — Austin North",diff:95,
+info:"Vista Ridge competes in one of Texas's most elite central Texas areas — sharing a district with Vandegrift (2-time defending state champion at time of competition) and competing against Cedar Ridge (2022 bronze medalist) and other top programs. Qualifying for state from this area is a genuine achievement.",
+rivals:[{n:"Vandegrift HS",note:"Same Leander ISD · 2x State Champion · BOA GN winner"},{n:"Cedar Ridge HS",note:"Round Rock ISD · 2022 bronze medalist"}]},
+ctx:{culture:"Vista Ridge's program is academically elite — students consistently rank in the top 10% of their class, with many earning Valedictorian and Salutatorian honors. Herrings has built a culture where musical excellence and academic achievement reinforce each other. The program's motto could be: 'Be extraordinary in everything.'",
+community:"The Vista Ridge marching festival (hosted annually by the program) has become a respected regional competition, exposing the band staff to top programs and building community investment. The Leander ISD fine arts ecosystem, which also produced Vista Ridge, Cedar Park, and Rouse HS, is one of the best in Texas.",
+looking:"Vista Ridge is on a steep upward trajectory. With Herrings establishing the culture, Beckhart providing world-class visual design, and a pipeline of All-State-caliber musicians, a top-4 state finish is achievable within 2 seasons. A state championship within 4-5 years is realistic.",
+stats:[{v:"12 AS",l:"All-Staters"},{v:"2nd",l:"TX March Classic"},{v:"9th",l:"BOA Super Reg."},{v:"Midwest",l:"Clinic Featured"}]}},
+
+/* ── 7. SA REAGAN ── */
+{id:6,rank:7,school:"SA Ronald Reagan HS",isd:"North East ISD",city:"San Antonio, TX",
+show:'"Not So Simple" — Music by Joseph Brackett & Aaron Guidry/Ray Ulibarri',
+ovr:88,dev:"dev-steady",devLbl:"◆ ESTABLISHED",
+prelims:5,finals:7,
+medals:[{t:"mboa",l:"8th BOA Grand Nationals Appearance (2025)"},{t:"mboa",l:"BOA Regional Record Holder — 97.3 Points"},{t:"mboa",l:"Rose Parade 2018 + Macy's Thanksgiving Parade 2019"},{t:"mpop",l:"Helped Vandegrift during train crash — donated 100+ instruments"}],
+ability:{icon:"🤝",name:"BAND FAMILY FIRST",
+  rules:[
+    {lbl:"Type",val:"<strong>Passive · Always Active · Conditional Bonus</strong>"},
+    {lbl:"Effect",val:"Reagan's community leadership creates an institutional reputation that generates goodwill and collaboration in the marching arts ecosystem. This reputation compounds over time."},
+    {lbl:"Bonus",val:"All-time BOA Regional record (97.3 pts) = permanent <strong>+4</strong> to regional competition scores. Percussion: Ray Ulibarri (Bluecoats caption head 2005-2008, 15 years at Reagan) provides <strong>+7</strong> to battery."},
+    {lbl:"Trigger",val:"When Vandegrift's trailer was destroyed, Brett Nelson packed 100+ instruments and drove to the Alamodome — while preparing his own band for state. That is the culture. 'We don't view it as competition. We think of it as one gigantic band family.'"}
+  ],badges:["ab-passive","ab-cond"]},
+devInfo:"<strong>ESTABLISHED — SLIGHT DIP IN 2025.</strong> Reagan finished 5th in prelims but dropped to 7th in finals — unusual for a program of their caliber and experience. This prelims-to-finals drop suggests their championship-round performance in 2025 didn't match their preliminary form. Brett Nelson is still building his era at Reagan after coming from Friendswood HS. All structural elements of an elite program remain intact.",
+traits:[{l:"BOA Regional Record Holder",c:"tr-g"},{l:"8x Grand Nationals",c:"tr-g"},{l:"Rose Parade & Macy's",c:"tr-b"},{l:"Vandegrift Crisis Helper",c:"tr-c"},{l:"Ray Ulibarri (Bluecoats)",c:"tr-r"},{l:"Prelims 5th → Finals 7th",c:"tr-r"}],
+sections:{
+  cg:{score:91,bar:"bar-cg",desc:"Reagan's visual program is historically elite. Strong guard performance with excellent movement design and ensemble precision.",subs:[{n:"Choreography",v:92},{n:"Equipment Work",v:91},{n:"Ensemble Alignment",v:91},{n:"Production Value",v:92}],detail:"Reagan's guard program has been a consistent scoring caption across their 25+ year competitive history. The band's Rose Parade and Macy's Parade appearances required extraordinary visual performance from the guard — creating a performance résumé that builds institutional confidence."},
+  brs:{score:87,bar:"bar-brs",desc:"Solid brass section performing the conceptually complex 'Not So Simple' — featuring Simple Gifts vocabulary reimagined.",subs:[{n:"Tone Quality",v:87},{n:"Intonation",v:87},{n:"Technique",v:87},{n:"Ensemble Blend",v:86}],detail:"Reagan's brass section is a reliable scoring caption that benefits from NEISD's strong concert band culture. The 'Not So Simple' show required brass players who could execute both simple folk melody and complex contemporary harmonic language — a significant technical demand."},
+  ww:{score:86,bar:"bar-ww",desc:"Capable woodwind section. Consistent but not the primary scoring caption for Reagan in their current program era.",subs:[{n:"Tone Quality",v:86},{n:"Technical Facility",v:86},{n:"Ensemble Clarity",v:86},{n:"Musical Expression",v:85}],detail:"Reagan's woodwind section performs at a high level within the NEISD culture of concert excellence (64 All-State qualifiers across all NEISD programs in 3 years). Their woodwinds benefit from strong concert band fundamentals but are not the driving caption for the marching program."},
+  bat:{score:98,bar:"bar-bat",desc:"ELITE. Ray Ulibarri — Bluecoats percussion caption head (2005-2008), 15 years at Reagan, Crossmen DBC arranger — is one of the most decorated percussion educators in Texas.",subs:[{n:"Technical Precision",v:99},{n:"Timing & Unity",v:98},{n:"Musicality",v:98},{n:"Dynamic Range",v:97}],detail:"Ray Ulibarri's résumé is extraordinary: Blue Coats DBC caption head (the 2016 and 2024 DCI World Champions), Crossmen DBC arranger, and 15 years building Reagan's drumline. His percussion arrangements have been performed at the Tournament of Roses, the Macy's Parade, and at BOA Grand Nationals. Reagan's battery is a national-caliber unit."},
+  pit:{score:89,bar:"bar-pit",desc:"Strong front ensemble with Ulibarri's arrangement providing excellent pit writing. Electronics are thoughtfully integrated.",subs:[{n:"Keyboard Technique",v:90},{n:"Electronics Integration",v:88},{n:"Ensemble Blend",v:89},{n:"Musical Support",v:90}],detail:"Ulibarri's front ensemble arrangements are known nationally — having been performed at the Rose Parade and Macy's Parade in Reagan's parade appearances. The pit's technical writing in 'Not So Simple' requires sophisticated keyboard technique and precise electronics management."}
+},
+weather:{rain:90,heat:98,wind:88,cold:83,crisis:93},
+director:{name:"Brett Nelson",initials:"BN",colors:["#1a4a1a","#9aa5be"],title:"Director of Bands — Ronald Reagan HS, North East ISD",arch:"THE SHOWMAN",
+bio:"Brett Nelson came to Reagan from Friendswood HS (UIL 5A State Finalist, 3x National Wind Band Honors Project winners) via Jersey Village HS (first-ever 6A State appearance). At Reagan he leads a program celebrating its 25th year of varsity competition, making their 8th Grand Nationals appearance in 2025. His immediate response to the Vandegrift train crash — loading 100+ instruments and driving to the Alamodome — exemplifies the character he has built into his program.",
+abil:{name:"COMMUNITY ANCHOR",desc:"Nelson's programs win on the field and lead off it. His students learn that excellence and generosity coexist — you can compete for a state title and simultaneously be the first to help a rival in crisis."},
+stats:[{v:"8x",l:"Grand Nationals"},{v:"97.3",l:"BOA Reg. Record"},{v:"'18 '19",l:"Rose & Macy's"},{v:"NEISD",l:"Exemplary Program"}]},
+history:[
+  {yr:"2025",evt:"UIL 6A State Finals",res:"7th (↓ from Prelims 5th)",rc:"rm"},
+  {yr:"2025",evt:"BOA Grand Nationals",res:"8th Appearance",rc:"rbl"},
+  {yr:"2024",evt:"UIL 6A State Finals",res:"9th",rc:"rm"},
+  {yr:"2023",evt:"UIL 6A State Finals",res:"7th",rc:"rn"},
+  {yr:"2019",evt:"Macy's Thanksgiving Day Parade",res:"Featured Marching Band",rc:"rg"},
+  {yr:"2018",evt:"Rose Parade — Pasadena, CA",res:"Featured Marching Band",rc:"rg"},
+  {yr:"Record",evt:"BOA Regional All-Time Record",res:"97.3 Points",rc:"rg"},
+],
+region:{name:"North East ISD · San Antonio North",code:"UIL Region G — San Antonio",diff:90,
+info:"Reagan navigates a competitive San Antonio regional that includes Johnson HS (also NEISD, also a state-level program). The San Antonio metro produces multiple state-quality bands annually, and NEISD's culture means Reagan must out-perform its own district rivals to advance.",
+rivals:[{n:"Johnson HS (NEISD)",note:"Same district · also helped Vandegrift in crisis"},{n:"Churchill HS (NEISD)",note:"Same district · competitive area rival"}]},
+ctx:{culture:"Reagan's band has been in existence since the school opened in 1999. In that time, they have made the finals at every BOA regional they have entered — with one exception in 2009. This consistency is the program's defining characteristic. The band also fields three nationally competitive Winter Guards simultaneously with the marching program.",
+community:"Reagan's program encompasses marching band, 4 concert bands, jazz band, chamber ensembles, and 3 winter guards — making it one of the most comprehensive fine arts programs in San Antonio. The band has performed at Disney World (2016, 2023), the Rose Parade (2018), and the Macy's Parade (2019).",
+looking:"The 2025 prelims-to-finals drop (5th to 7th) is a flag. Nelson needs to ensure that the program's championship-round execution matches its preliminary form. The structural elements — Ulibarri's legendary battery, 8 Grand Nationals appearances, BOA record — are all intact.",
+stats:[{v:"25 Yrs",l:"Competitive History"},{v:"8x",l:"Grand Nationals"},{v:"3x",l:"Winter Guards"},{v:"97.3",l:"BOA Record"}]}},
+
+/* ── 8. CEDAR RIDGE ── */
+{id:7,rank:8,school:"Cedar Ridge HS",isd:"Round Rock ISD",city:"Round Rock, TX",
+show:'"2025 Production" — Round Rock ISD',
+ovr:86,dev:"dev-steady",devLbl:"◆ ESTABLISHED",
+prelims:8,finals:8,
+medals:[{t:"mb",l:"2022 UIL 6A Bronze Medal"},{t:"mboa",l:"Consistent State Finals Program"}],
+ability:{icon:"🏔️",name:"CONSISTENT STANDARD",
+  rules:[
+    {lbl:"Type",val:"<strong>Passive · Always Active</strong>"},
+    {lbl:"Effect",val:"Program stability and consistent culture produce reliable scoring across all competitive rounds, regardless of personnel changes year to year."},
+    {lbl:"Bonus",val:"<strong>+3</strong> to all section scores in championship rounds. Qualifying from the same area as Vandegrift and Vista Ridge (two nationally ranked programs) means Cedar Ridge's regional toughness translates to mental performance hardness."},
+    {lbl:"Trigger",val:"Permanent. Surviving the Leander ISD/Round Rock ISD area annually is a competitive crucible that produces mentally tough performers."}
+  ],badges:["ab-passive"]},
+devInfo:"<strong>ESTABLISHED — STEADY.</strong> Cedar Ridge is a solidly managed program that rarely surprises in either direction. The 2022 Bronze medal remains their high watermark. They compete in one of Texas's most difficult regional clusters — simply qualifying for state from the same area as Vandegrift and Vista Ridge is an annual achievement.",
+traits:[{l:"2022 State Bronze",c:"tr-b"},{l:"Consistent Area Qualifier",c:"tr-b"},{l:"Round Rock ISD Excellence",c:"tr-n"},{l:"Vandegrift/Vista Ridge Survivor",c:"tr-n"}],
+sections:{
+  cg:{score:83,bar:"bar-cg",desc:"Solid guard program with good ensemble consistency and reliable scoring.",subs:[{n:"Choreography",v:83},{n:"Equipment Work",v:83},{n:"Ensemble Alignment",v:84},{n:"Production Value",v:83}],detail:"Cedar Ridge's guard is a reliable scoring caption that provides consistent support to the overall program score. Not flashy, but precise and consistent — which reflects the program's broader identity."},
+  brs:{score:86,bar:"bar-brs",desc:"Program's strongest individual caption. Consistent tone quality and ensemble sound across competitive rounds.",subs:[{n:"Tone Quality",v:86},{n:"Intonation",v:87},{n:"Technique",v:87},{n:"Ensemble Blend",v:85}],detail:"The Cedar Ridge brass section is the program's flagship caption. Strong fundamentals developed through Round Rock ISD's concert band curriculum provide a reliable foundation that transfers effectively to the marching context."},
+  ww:{score:87,bar:"bar-ww",desc:"A program highlight. Good tone balance across all registers with solid technical facility.",subs:[{n:"Tone Quality",v:87},{n:"Technical Facility",v:88},{n:"Ensemble Clarity",v:87},{n:"Musical Expression",v:86}],detail:"Cedar Ridge's woodwind section competes with and sometimes exceeds the brass section as a scoring caption. Their balance across flute, clarinet, saxophone, and low woodwind registers is well-developed."},
+  bat:{score:85,bar:"bar-bat",desc:"Reliable battery providing solid rhythmic support. Consistent timing and ensemble unity.",subs:[{n:"Technical Precision",v:85},{n:"Timing & Unity",v:86},{n:"Musicality",v:84},{n:"Dynamic Range",v:84}],detail:"Cedar Ridge's battery is a consistent supporting caption. They don't headline the score but they never hurt it either — providing the rhythmic foundation that allows the wind sections to perform confidently."},
+  pit:{score:82,bar:"bar-pit",desc:"Competent front ensemble. Solid supporting role within the overall show.",subs:[{n:"Keyboard Technique",v:82},{n:"Electronics Integration",v:81},{n:"Ensemble Blend",v:83},{n:"Musical Support",v:82}],detail:"The Cedar Ridge pit is developing within a consistent program culture. Solid fundamentals and reliable execution define their contribution."}
+},
+weather:{rain:83,heat:86,wind:81,cold:78,crisis:75},
+director:{name:"Cedar Ridge Band Staff",initials:"CR",colors:["#4a1a7b","#9aa5be"],title:"Director of Bands — Cedar Ridge HS, Round Rock ISD",arch:"THE STEADY HAND",
+bio:"Cedar Ridge operates within the strong Round Rock ISD fine arts tradition. The program has maintained state finals consistency across multiple years, competing in one of Texas's most difficult regional clusters while producing a Bronze medal performance in 2022. Their staff's experience within Round Rock ISD provides stability and institutional knowledge.",
+abil:{name:"YEAR-OVER-YEAR CONSISTENCY",desc:"Cedar Ridge's stable staff and culture means recruits know exactly what they are joining. This predictability creates compounding performance culture — students build on the work of those who came before them."},
+stats:[{v:"2022",l:"Bronze Medal"},{v:"Multi",l:"State Finals"},{v:"Reg. D",l:"Top Qualifier"},{v:"RRISD",l:"Excellence"}]},
+history:[
+  {yr:"2025",evt:"UIL 6A State Finals",res:"8th",rc:"rn"},
+  {yr:"2024",evt:"UIL 6A State Finals",res:"10th",rc:"rm"},
+  {yr:"2023",evt:"UIL 6A State Finals",res:"8th",rc:"rn"},
+  {yr:"2022",evt:"UIL 6A State Finals",res:"3rd 🥉",rc:"rb"},
+  {yr:"2022",evt:"BOA Super Regional",res:"Competed",rc:"rbl"},
+],
+region:{name:"Round Rock ISD · Austin North Cluster",code:"UIL Region D — Central Texas",diff:93,
+info:"Cedar Ridge competes in one of Texas's most demanding 6A areas — same cluster as Vandegrift (2x state champion) and Vista Ridge (12 All-Staters). Qualifying for state annually from this area is a genuine competitive achievement.",
+rivals:[{n:"Vandegrift HS",note:"Leander ISD · 2x State Champion"},{n:"Vista Ridge HS",note:"Leander ISD · 12 All-Staters · Rapidly rising"}]},
+ctx:{culture:"Cedar Ridge's program culture is built on steady, sustainable excellence — not boom-bust cycles. The 2022 Bronze medal is evidence that the program can compete at the elite level when everything aligns. Their challenge is doing it more consistently.",
+community:"Round Rock ISD is one of Texas's most respected academic districts. Cedar Ridge benefits from strong community investment in fine arts and a student population that takes their academic and extracurricular commitments seriously.",
+looking:"Cedar Ridge needs to close the gap on Vista Ridge, which is rising rapidly in the same regional cluster. With the right show design and continued staff stability, another state medal is achievable within 2-3 seasons.",
+stats:[{v:"2022",l:"Bronze Medal"},{v:"Reg. D",l:"Top Qualifier"},{v:"RRISD",l:"Tradition"},{v:"Top 10",l:"Consistently"}]}},
+
+/* ── 9. COPPELL ── */
+{id:8,rank:9,school:"Coppell HS",isd:"Coppell ISD",city:"Coppell, TX",
+show:'"2025 Production" — Coppell ISD',
+ovr:84,dev:"dev-steady",devLbl:"◆ ESTABLISHED",
+prelims:9,finals:9,
+medals:[{t:"mboa",l:"Consistent BOA Super Regional Competitor"},{t:"mboa",l:"Multi-Year UIL State Finals Program"}],
+ability:{icon:"🔩",name:"DFW RESILIENCE",
+  rules:[
+    {lbl:"Type",val:"<strong>Passive · Always Active</strong>"},
+    {lbl:"Effect",val:"Competing in the DFW metroplex corridor — against programs like LISD's nationally ranked trio and other elite North Texas bands — produces extraordinary mental toughness."},
+    {lbl:"Bonus",val:"<strong>+4</strong> to all section scores in championship rounds due to regional conditioning. Coppell's JV program (separate show, freshman only) ensures varsity roster quality is maintained."},
+    {lbl:"Trigger",val:"Permanent. Simply qualifying for state from the DFW area, in the same regional sphere as Flower Mound, Hebron, and Marcus, is a remarkable achievement that validates this program's quality."}
+  ],badges:["ab-passive"]},
+devInfo:"<strong>ESTABLISHED — STEADY.</strong> Coppell is a well-managed program that consistently performs in the 8th-10th range at state. No dramatic rise or fall — their strength is reliability in a brutally competitive region.",
+traits:[{l:"DFW Area Survivor",c:"tr-n"},{l:"Multi-Year State Finalist",c:"tr-b"},{l:"Consistent Top 10",c:"tr-b"}],
+sections:{
+  cg:{score:81,bar:"bar-cg",desc:"Solid guard with good fundamentals and consistent ensemble performance.",subs:[{n:"Choreography",v:81},{n:"Equipment Work",v:81},{n:"Ensemble Alignment",v:82},{n:"Production Value",v:81}],detail:"Coppell's guard is a reliable scoring caption that supports the program's overall consistency. Their program structure (separate JV band for freshmen) means the varsity guard is composed of experienced performers."},
+  brs:{score:84,bar:"bar-brs",desc:"Good brass with solid DFW-area tone quality. Competes well against strong regional programs.",subs:[{n:"Tone Quality",v:84},{n:"Intonation",v:84},{n:"Technique",v:84},{n:"Ensemble Blend",v:83}],detail:"Coppell's brass section performs at a level consistent with a strong area-qualifier program. Their tone quality reflects the DFW band tradition of emphasis on fundamental brass playing."},
+  ww:{score:85,bar:"bar-ww",desc:"The program's strongest section in recent years. Reliable technical facility and good ensemble balance.",subs:[{n:"Tone Quality",v:85},{n:"Technical Facility",v:86},{n:"Ensemble Clarity",v:85},{n:"Musical Expression",v:84}],detail:"Coppell's woodwind section is their most consistent scoring caption. Their technical facility is solid and their ensemble balance is well-developed."},
+  bat:{score:83,bar:"bar-bat",desc:"Reliable battery section with consistent timing. JV system ensures varsity battery quality is maintained.",subs:[{n:"Technical Precision",v:83},{n:"Timing & Unity",v:84},{n:"Musicality",v:83},{n:"Dynamic Range",v:82}],detail:"The Coppell battery is a reliable unit that provides consistent rhythmic support. Their development benefits from the JV/varsity split system that ensures experienced performers fill the competitive marching roster."},
+  pit:{score:80,bar:"bar-pit",desc:"Functional front ensemble that supports the show design with solid fundamentals.",subs:[{n:"Keyboard Technique",v:80},{n:"Electronics Integration",v:79},{n:"Ensemble Blend",v:81},{n:"Musical Support",v:80}],detail:"The Coppell pit is a developing caption with room for growth. Their fundamentals are sound and their support role is well-executed."}
+},
+weather:{rain:81,heat:85,wind:79,cold:77,crisis:74},
+director:{name:"Coppell Band Staff",initials:"CO",colors:["#1a3a8b","#e8b84b"],title:"Director of Bands — Coppell HS, Coppell ISD",arch:"THE REGIONAL WARRIOR",
+bio:"The Coppell band program has built a tradition of competing at the highest level in the DFW metroplex. Facing programs like Hebron, Marcus, Flower Mound, and others in their regional sphere, Coppell consistently advances to state — a testament to their program's quality and their staff's competitive preparation.",
+abil:{name:"DFW SURVIVOR",desc:"Competing in the DFW corridor to reach state builds mental and technical toughness that manifests in championship rounds. Coppell's staff has mastered the art of preparing a band to peak in November in one of the sport's toughest environments."},
+stats:[{v:"Top 10",l:"Consistently"},{v:"JV+V",l:"Dual Band System"},{v:"DFW",l:"Area Qualifier"},{v:"BOA",l:"Super Reg. Competitor"}]},
+history:[
+  {yr:"2025",evt:"UIL 6A State Finals",res:"9th",rc:"rn"},
+  {yr:"2024",evt:"UIL 6A State Finals",res:"7th",rc:"rn"},
+  {yr:"2023",evt:"UIL 6A State Finals",res:"8th",rc:"rn"},
+  {yr:"2022",evt:"UIL 6A State Finals",res:"8th",rc:"rn"},
+],
+region:{name:"DFW Metroplex — Northwest Dallas Corridor",code:"UIL Region A — DFW North",diff:94,
+info:"Coppell operates in the deep DFW marching landscape, where they face some of the best programs in Texas just to reach state. Their consistent qualification speaks to the program's quality.",
+rivals:[{n:"Lewisville ISD Programs",note:"Top-3 nationally in the same regional sphere"},{n:"Prosper HS",note:"Rising program in adjacent North Texas area"}]},
+ctx:{culture:"Coppell's program structure — with a dedicated JV freshman band — ensures that every student who enters the varsity competitive marching band is prepared and committed. This structure produces a roster of experienced performers who understand competitive marching.",
+community:"Coppell ISD is a small, tightly-knit district in the DFW metroplex. The community's investment in the band program is high, and the boosters organization provides strong support for a program that competes against much larger ISD rivals.",
+looking:"Coppell's challenge is breaking into the top 5 at state while competing against programs with more resources and larger student populations. Their consistent 7th-9th place range suggests a program at its competitive ceiling — unless significant show design or staffing changes are made.",
+stats:[{v:"Top 10",l:"Multi-Year"},{v:"DFW",l:"Qualifier"},{v:"JV Band",l:"Feeder System"},{v:"Consec.",l:"State Finals"}]}},
+
+/* ── 10. PEARLAND ── */
+{id:9,rank:10,school:"Pearland HS",isd:"Pearland ISD",city:"Pearland, TX",
+show:'"2025 Production" — Pearland ISD',
+ovr:83,dev:"dev-decline",devLbl:"▼ SLIGHT DIP",
+prelims:10,finals:10,
+medals:[{t:"mboa",l:"2023 BOA Grand Nationals — 7th Place"},{t:"mboa",l:"Consistent BOA Super Regional Competitor"}],
+ability:{icon:"💪",name:"GULF COAST CONDITIONING",
+  rules:[
+    {lbl:"Type",val:"<strong>Passive · Always Active</strong>"},
+    {lbl:"Effect",val:"Year-round training in Gulf Coast heat and humidity creates physical conditioning that other programs cannot easily replicate. Pearland performs consistently in adverse weather conditions."},
+    {lbl:"Bonus",val:"Heat resistance: <strong>99</strong>. Rain resistance elevated due to Gulf Coast climate. Brass section receives <strong>+5</strong> due to Houston-area brass instruction tradition."},
+    {lbl:"Trigger",val:"Permanent. The 2023 BOA GN 7th-place finish demonstrates what this program is capable of at its ceiling — a performance that shocked the national marching arts community."}
+  ],badges:["ab-passive"]},
+devInfo:"<strong>SLIGHT DECLINE — Post-Peak Recalibration.</strong> After an extraordinary 2023 BOA GN 7th-place finish, Pearland has stabilized at a consistent top-10 state level without recapturing that national moment. There are signs the program is in a transitional period. Still a strong program — but measured against their 2023 national peak, the trajectory is slightly downward.",
+traits:[{l:"2023 BOA GN 7th Place",c:"tr-g"},{l:"Gulf Coast Conditioning",c:"tr-n"},{l:"Brass-Heavy Show Design",c:"tr-b"},{l:"Post-Peak Recalibration",c:"tr-r"}],
+sections:{
+  cg:{score:80,bar:"bar-cg",desc:"Guard has room to grow. Solid fundamentals but not the primary scoring caption.",subs:[{n:"Choreography",v:80},{n:"Equipment Work",v:80},{n:"Ensemble Alignment",v:81},{n:"Production Value",v:80}],detail:"Pearland's guard program is developing. In the 2023 BOA GN performance that yielded 7th place nationally, the guard was cited as an area of potential growth. The program's investment in guard development will be key to their competitive future."},
+  brs:{score:87,bar:"bar-brs",desc:"The program's flagship section. Houston-area brass instruction culture shows in their tone quality. Strong ensemble sound.",subs:[{n:"Tone Quality",v:88},{n:"Intonation",v:87},{n:"Technique",v:87},{n:"Ensemble Blend",v:87}],detail:"Pearland's brass section is their primary scoring caption and the backbone of their 2023 national success. The Houston area has a strong brass instruction tradition, and Pearland benefits from a feeder system that prioritizes brass fundamentals."},
+  ww:{score:82,bar:"bar-ww",desc:"Good woodwind section. Balances well with the strong brass program.",subs:[{n:"Tone Quality",v:82},{n:"Technical Facility",v:83},{n:"Ensemble Clarity",v:82},{n:"Musical Expression",v:81}],detail:"Pearland's woodwind section provides solid support to the brass-forward sound design. Their balance and blend are well-developed."},
+  bat:{score:83,bar:"bar-bat",desc:"Reliable battery with good ensemble unity. Consistent timing support for the wind program.",subs:[{n:"Technical Precision",v:83},{n:"Timing & Unity",v:84},{n:"Musicality",v:83},{n:"Dynamic Range",v:82}],detail:"Pearland's battery is a consistent supporting caption. Their reliability in timing and ensemble execution provides the rhythmic stability that allows the brass section to perform confidently."},
+  pit:{score:82,bar:"bar-pit",desc:"Functional front ensemble supporting the show design.",subs:[{n:"Keyboard Technique",v:82},{n:"Electronics Integration",v:81},{n:"Ensemble Blend",v:83},{n:"Musical Support",v:82}],detail:"The Pearland pit provides solid support to the overall show. Their technical work is competent and their musical contribution is consistent."}
+},
+weather:{rain:88,heat:99,wind:86,cold:73,crisis:80},
+director:{name:"Pearland Band Staff",initials:"PHS",colors:["#1a1a8b","#e8b84b"],title:"Director of Bands — Pearland ISD",arch:"THE GULF COAST GRINDER",
+bio:"The Pearland band program has built a South Houston powerhouse that made national waves with their 2023 BOA Grand Nationals 7th-place finish. Operating in one of the most demanding climates for outdoor performance — Gulf Coast heat and humidity — the program produces physically and mentally tough performers.",
+abil:{name:"CLIMATE HARDENED",desc:"Year-round Gulf Coast training creates performers who don't flinch in any outdoor condition. The program's resilience in heat and humidity is a genuine competitive advantage late in the season."},
+stats:[{v:"7th",l:"BOA GN 2023"},{v:"Heat 99",l:"Gulf Coast Rating"},{v:"Houston",l:"Brass Tradition"},{v:"Consec.",l:"State Finals"}]},
+history:[
+  {yr:"2025",evt:"UIL 6A State Finals",res:"10th",rc:"rm"},
+  {yr:"2024",evt:"UIL 6A State Finals",res:"8th",rc:"rn"},
+  {yr:"2023",evt:"BOA Grand Nationals",res:"7th 🌟 (Shocked the Nation)",rc:"rg"},
+  {yr:"2023",evt:"UIL 6A State Finals",res:"9th",rc:"rm"},
+  {yr:"2022",evt:"UIL 6A State Finals",res:"13th",rc:"rm"},
+],
+region:{name:"Pearland ISD · South Houston Cluster",code:"UIL Region E — South Houston",diff:84,
+info:"Pearland operates in the South Houston regional circuit. The South Houston area features programs like Pearland Dawson (same district) and Clear Brook. Less deep than DFW but competitive.",
+rivals:[{n:"Pearland Dawson HS",note:"Same ISD · district rival"},{n:"Clear Brook HS",note:"Clear Creek ISD · area rival"}]},
+ctx:{culture:"Pearland's 2023 BOA Grand Nationals 7th-place finish remains the program's defining achievement — a moment that announced them nationally and remains the standard for what the program aspires to. The challenge now is building the consistency to approach that level annually.",
+community:"Pearland ISD is a strong suburban district south of Houston with a growing population and increasing investment in fine arts. The community's reaction to the 2023 BOA results was significant and has sustained investment in the program.",
+looking:"The program needs to decide whether to pursue a design philosophy that targets BOA national success (more design-forward, effects-heavy) or UIL State Championship (more music-focused execution). The 2023 peak suggests BOA is achievable — but the path requires consistent investment.",
+stats:[{v:"7th",l:"BOA GN 2023"},{v:"Heat 99",l:"Climate Trained"},{v:"S. Houston",l:"Powerhouse"},{v:"Top 10",l:"Consistently"}]}},
+
+/* ── 11. DRIPPING SPRINGS ── */
+{id:10,rank:11,school:"Dripping Springs HS",isd:"Dripping Springs ISD",city:"Dripping Springs, TX",
+show:'"2025 Production — First-Ever BOA Grand Nationals Finals"',
+ovr:82,dev:"dev-rising",devLbl:"▲▲ BREAKTHROUGH",
+prelims:11,finals:11,
+medals:[{t:"mboa",l:"2025 BOA Grand Nationals Finals — 1st in School History (Top-10 Nationally)"},{t:"mboa",l:"2023 BOA Grand Nationals — Semifinalist (15th)"},{t:"mpop",l:"47 Consecutive First-Division Region Ratings"},{t:"mpop",l:"First UIL 6A State Finals Appearance (4th Year at 6A Level)"}],
+ability:{icon:"🌄",name:"FIRST TIME MENTALITY",
+  rules:[
+    {lbl:"Type",val:"<strong>Active · Championship Rounds · Escalating</strong>"},
+    {lbl:"Effect",val:"Dripping Springs performs without the weight of expectation. No pressure of defending a title or meeting a historical standard. Pure performance energy."},
+    {lbl:"Bonus",val:"<strong>+5</strong> to all section scores in championship rounds. Escalating — each successful championship appearance adds a permanent +1 bonus as expectation builds institutional confidence."},
+    {lbl:"Trigger",val:"Active in 2025: First BOA GN Finals (scored 92.225, top-10 nationally). First UIL 6A State Finals. 47 years of consecutive first-division region awards. Derek Woods' 7-year build is triggering the ability."}
+  ],badges:["ab-active","ab-cond"]},
+devInfo:"<strong>BREAKTHROUGH — ASCENDING RAPIDLY.</strong> Director Derek Woods (since 2018, 20+ years teaching) has orchestrated one of the most impressive multi-year program builds in Texas 6A history. In 2025: first UIL 6A State Finals appearance (11th place), first BOA Grand Nationals Finals in school history (top-10, scored 92.225). This is a program that is rising very hard with no visible ceiling.",
+traits:[{l:"First BOA GN Finals (History)",c:"tr-g"},{l:"47 Consec. Reg. First Division",c:"tr-g"},{l:"Top-10 Nationally 2025",c:"tr-c"},{l:"Derek Woods 7-Year Build",c:"tr-b"},{l:"4th Year at 6A Level",c:"tr-n"},{l:"Hill Country Rising Program",c:"tr-p"}],
+sections:{
+  cg:{score:80,bar:"bar-cg",desc:"Guard program has developed significantly. Key contributor to the BOA GN Finals qualification.",subs:[{n:"Choreography",v:80},{n:"Equipment Work",v:80},{n:"Ensemble Alignment",v:81},{n:"Production Value",v:81}],detail:"The Dripping Springs guard program has developed rapidly alongside the overall program growth. Their visual performance was a key factor in achieving both the UIL State Finals qualification and the BOA Grand Nationals Finals appearance in 2025."},
+  brs:{score:85,bar:"bar-brs",desc:"Strong and improving each season under Derek Woods' direction. Solid ensemble sound with clear development trajectory.",subs:[{n:"Tone Quality",v:85},{n:"Intonation",v:84},{n:"Technique",v:85},{n:"Ensemble Blend",v:85}],detail:"Dripping Springs' brass section has shown consistent improvement across Woods' 7-year tenure. Their tone quality reflects investment in individual musician development that is becoming the program's hallmark."},
+  ww:{score:84,bar:"bar-ww",desc:"Woodwinds have benefited from the program's emphasis on individual musical development.",subs:[{n:"Tone Quality",v:84},{n:"Technical Facility",v:85},{n:"Ensemble Clarity",v:84},{n:"Musical Expression",v:83}],detail:"The Dripping Springs woodwind section has grown rapidly alongside the program's overall ascent. Their individual musician development — a Woods priority — shows in the section's tone quality and technical facility."},
+  bat:{score:80,bar:"bar-bat",desc:"Battery developing rapidly. Contributed to the BOA GN Finals score of 92.225.",subs:[{n:"Technical Precision",v:80},{n:"Timing & Unity",v:81},{n:"Musicality",v:80},{n:"Dynamic Range",v:80}],detail:"The battery at Dripping Springs is on a clear development trajectory. Their 2025 championship performances — UIL State Finals and BOA GN Finals — required a battery capable of performing under extreme pressure, which they delivered."},
+  pit:{score:79,bar:"bar-pit",desc:"Pit has room to grow as the program continues its upward trajectory.",subs:[{n:"Keyboard Technique",v:79},{n:"Electronics Integration",v:78},{n:"Ensemble Blend",v:80},{n:"Musical Support",v:79}],detail:"The Dripping Springs front ensemble is the section most likely to see the greatest growth in the next 2-3 seasons. As the program's infrastructure and resources develop, the pit will be a primary investment area."}
+},
+weather:{rain:79,heat:83,wind:77,cold:74,crisis:73},
+director:{name:"Derek Woods",initials:"DW",colors:["#e85d04","#111111"],title:"Director of Bands — Dripping Springs HS · Since 2018",arch:"THE BUILDER",
+bio:"Derek Woods has taught music for more than 20 years. Since arriving at Dripping Springs in 2018, he has orchestrated one of the most remarkable program builds in Texas 6A history. His philosophy: 'It's all in the hands of the kids.' He navigated students who began their high school band experience online during COVID and built them into a nationally ranked ensemble. His 2025 results — UIL 6A State Finals and BOA Grand Nationals top-10 — mark the culmination of a 7-year project.",
+abil:{name:"THE LONG GAME",desc:"Woods doesn't chase quick results. He builds programs year by year with a patience that is rare in competitive band culture. 47 consecutive first-division region awards is the evidence — this is a culture of sustained, compounding excellence."},
+stats:[{v:"Since '18",l:"At DS"},{v:"47 Yrs",l:"Region 1st Div"},{v:"1st GN",l:"Finals in Hist."},{v:"Top-10",l:"Nationally '25"}]},
+history:[
+  {yr:"2025",evt:"UIL 6A State Finals",res:"11th (1st Finals Appearance!)",rc:"rg"},
+  {yr:"2025",evt:"BOA Grand Nationals — FINALS",res:"Top-10 (92.225) — 1st in History!",rc:"rg"},
+  {yr:"2024",evt:"UIL 6A State Prelims",res:"11th (tied 17th prelims '24)",rc:"rm"},
+  {yr:"2023",evt:"BOA Grand Nationals",res:"Semifinalist — 15th",rc:"rbl"},
+  {yr:"47 yrs",evt:"UIL Region Contest",res:"First Division — Every Year",rc:"rg"},
+],
+region:{name:"Dripping Springs ISD · SW Austin / Hill Country",code:"UIL Region — Southwest Austin Corridor",diff:82,
+info:"Dripping Springs navigates a Hill Country regional circuit that has grown significantly as the Austin metro expands. The rapid population growth in this corridor is fueling enrollment and program resources for Dripping Springs.",
+rivals:[{n:"Lake Travis HS",note:"Austin West — competitive area program"},{n:"Buda Johnson HS",note:"Hays CISD — adjacent area program"}]},
+ctx:{culture:"Dripping Springs students who began their band career online during COVID — missing the foundational year of in-person rehearsal — still produced a top-10 nationally ranked program by 2025. Derek Woods' ability to develop musicians under those conditions is extraordinary.",
+community:"Dripping Springs ISD has seen explosive population growth alongside the broader Austin metro expansion. As the district grows, the band program grows with it — creating a self-reinforcing cycle of community investment and competitive results.",
+looking:"Dripping Springs' trajectory is one of the most exciting in Texas band. A top-8 state finish is achievable within 2 seasons. A BOA Grand Nationals top-5 is achievable within 4. Watch this program.",
+stats:[{v:"47x",l:"Region 1st Div"},{v:"1st",l:"GN Finals Ever"},{v:"Top-10",l:"BOA 2025"},{v:"7 Yr",l:"Derek Woods Build"}]}},
+
+/* ── 12. CY-FAIR ── */
+{id:11,rank:12,school:"Cy-Fair HS",isd:"Cypress-Fairbanks ISD",city:"Houston, TX",
+show:'"2025 Production" — Cypress-Fairbanks ISD',
+ovr:81,dev:"dev-steady",devLbl:"◆ ESTABLISHED",
+prelims:12,finals:12,
+medals:[{t:"mboa",l:"Consistent BOA Competitor"},{t:"mboa",l:"Multi-Year UIL State Finals"}],
+ability:{icon:"🌿",name:"DISTRICT MACHINE",
+  rules:[
+    {lbl:"Type",val:"<strong>Passive · Always Active</strong>"},
+    {lbl:"Effect",val:"Cy-Fair ISD — Texas's 3rd largest school district — provides feeder depth and infrastructure that smaller programs cannot match."},
+    {lbl:"Bonus",val:"<strong>+3</strong> to all sections due to district resource advantage. Gulf Coast climate training: Heat resistance <strong>99</strong>. Visual caption receives additional emphasis from district-wide focus."},
+    {lbl:"Trigger",val:"Permanent. District infrastructure creates a self-sustaining pipeline of band students."}
+  ],badges:["ab-passive"]},
+devInfo:"<strong>ESTABLISHED — STEADY.</strong> Cy-Fair is a reliable state finals program competing hard in the loaded Houston regional. Consistent 12th-place finishes reflect a program performing at its current ceiling.",
+traits:[{l:"Cy-Fair ISD Depth",c:"tr-b"},{l:"Visual Caption Focus",c:"tr-n"},{l:"Gulf Coast Conditioned",c:"tr-n"},{l:"Consistent State Qualifier",c:"tr-b"}],
+sections:{
+  cg:{score:82,bar:"bar-cg",desc:"Strong guard. Visual caption is the primary strength of Cy-Fair's competitive identity.",subs:[{n:"Choreography",v:83},{n:"Equipment Work",v:82},{n:"Ensemble Alignment",v:82},{n:"Production Value",v:83}],detail:"Cy-Fair's guard program has historically been the program's strongest scoring caption. Their visual emphasis reflects the district's investment in guard programming."},
+  brs:{score:80,bar:"bar-brs",desc:"Solid brass line with Houston-area tone tradition.",subs:[{n:"Tone Quality",v:80},{n:"Intonation",v:80},{n:"Technique",v:80},{n:"Ensemble Blend",v:79}],detail:"The Cy-Fair brass section benefits from the Houston area's strong brass instruction culture. Solid ensemble sound with consistent performance."},
+  ww:{score:80,bar:"bar-ww",desc:"Competent woodwind section providing consistent support.",subs:[{n:"Tone Quality",v:80},{n:"Technical Facility",v:81},{n:"Ensemble Clarity",v:80},{n:"Musical Expression",v:79}],detail:"Cy-Fair's woodwind section performs consistently. Their fundamentals are solid and their ensemble contribution is reliable."},
+  bat:{score:81,bar:"bar-bat",desc:"Reliable battery providing consistent rhythmic foundation.",subs:[{n:"Technical Precision",v:81},{n:"Timing & Unity",v:82},{n:"Musicality",v:81},{n:"Dynamic Range",v:80}],detail:"The Cy-Fair battery is a dependable scoring section. Their timing and ensemble unity are well-developed."},
+  pit:{score:80,bar:"bar-pit",desc:"Good front ensemble supporting the visual concept.",subs:[{n:"Keyboard Technique",v:80},{n:"Electronics Integration",v:79},{n:"Ensemble Blend",v:81},{n:"Musical Support",v:80}],detail:"The Cy-Fair pit provides solid support to the overall show design. Fundamentals are sound."}
+},
+weather:{rain:87,heat:99,wind:84,cold:72,crisis:78},
+director:{name:"Cy-Fair Band Staff",initials:"CF",colors:["#8b1a1a","#f5f5f5"],title:"Director of Bands — Cypress-Fairbanks ISD",arch:"THE DISTRICT STANDARD",
+bio:"Cy-Fair operates within one of Texas's largest school districts. The Cypress-Fairbanks ISD band network shares resources and develops consistent competitive programs across its campuses. Cy-Fair HS serves as the network's flagship competitive marching program.",
+abil:{name:"RESOURCE ADVANTAGE",desc:"Cy-Fair ISD's size (3rd largest in Texas) creates a feeder depth that sustains competitive programs without the boom-bust cycles that affect smaller districts."},
+stats:[{v:"CFISD",l:"3rd Largest ISD"},{v:"Heat 99",l:"Gulf Coast"},{v:"Consec.",l:"State Finals"},{v:"Visual",l:"Caption Focus"}]},
+history:[
+  {yr:"2025",evt:"UIL 6A State Finals",res:"12th",rc:"rm"},
+  {yr:"2024",evt:"UIL 6A State Finals",res:"11th",rc:"rm"},
+  {yr:"2023",evt:"UIL 6A State Finals",res:"11th",rc:"rm"},
+],
+region:{name:"Cypress-Fairbanks ISD · Northwest Houston",code:"UIL Region — Northwest Houston",diff:84,
+info:"Cy-Fair navigates the northwest Houston regional, competing against Bridgeland, Cypress Woods, and other programs within their own large school district.",
+rivals:[{n:"Bridgeland HS",note:"Same CFISD — district rival"},{n:"Cypress Woods HS",note:"Same CFISD — district competition"}]},
+ctx:{culture:"Cy-Fair's program culture benefits from being part of a large, well-resourced district. The band's competitive identity is centered on visual excellence — a focus that aligns with their strongest scoring captions.",
+community:"Cypress-Fairbanks is one of Texas's largest and most diverse communities. The band program serves a broad cross-section of the district's student population.",
+looking:"Cy-Fair needs a design breakthrough to move from the 11th-12th range into the top 8. Their infrastructure is sufficient — the missing ingredient is a show concept that elevates all captions simultaneously.",
+stats:[{v:"CFISD",l:"3rd Largest TX"},{v:"12th",l:"State Finals '25"},{v:"Visual",l:"Primary Caption"},{v:"H-Town",l:"Northwest"}]}},
+
+/* ── 13. SEVEN LAKES ── */
+{id:12,rank:13,school:"Seven Lakes HS",isd:"Katy ISD",city:"Katy, TX",
+show:'"2025 Production" — Katy ISD',
+ovr:80,dev:"dev-rising",devLbl:"▲ IMPROVING",
+prelims:14,finals:13,
+medals:[{t:"mpop",l:"Prelims 14th → Finals 13th (Moved Up)"},{t:"mboa",l:"Consistent Katy ISD State Qualifier"}],
+ability:{icon:"🏈",name:"KATY CLUTCH",
+  rules:[
+    {lbl:"Type",val:"<strong>Active · Finals Rounds Only</strong>"},
+    {lbl:"Effect",val:"Seven Lakes performs better in finals than prelims — entering the championship round as the last seed and climbing."},
+    {lbl:"Bonus",val:"<strong>+4</strong> to all section scores in finals rounds. Katy ISD's athletic culture creates a 'big game mentality' that improves performance under maximum pressure."},
+    {lbl:"Trigger",val:"Activated in 2025: Entered finals as the 14th seed (last qualifier) and climbed to 13th. In a field of 14 elite programs performing in the Alamodome, every placement gain matters."}
+  ],badges:["ab-active"]},
+devInfo:"<strong>IMPROVING — FINALS CLIMBER.</strong> Seven Lakes improved from prelims 14th to finals 13th, demonstrating they peak in championship rounds. Katy ISD's investment in fine arts and their athletic culture of high-stakes performance creates a program that rises when the pressure is highest.",
+traits:[{l:"Prelims 14 → Finals 13",c:"tr-c"},{l:"Katy ISD Resources",c:"tr-b"},{l:"Finals Performer",c:"tr-n"},{l:"Rising Katy Fine Arts",c:"tr-n"}],
+sections:{
+  cg:{score:81,bar:"bar-cg",desc:"Good guard program with visual caption showing Katy ISD's arts investment.",subs:[{n:"Choreography",v:81},{n:"Equipment Work",v:81},{n:"Ensemble Alignment",v:82},{n:"Production Value",v:81}],detail:"Seven Lakes' guard benefits from Katy ISD's investment in fine arts programming. Their visual performance is the section most likely to see rapid improvement as the program continues to develop."},
+  brs:{score:80,bar:"bar-brs",desc:"Solid brass with good ensemble. Houston-area brass culture supports tone quality.",subs:[{n:"Tone Quality",v:80},{n:"Intonation",v:80},{n:"Technique",v:80},{n:"Ensemble Blend",v:79}],detail:"The Seven Lakes brass section performs at a level consistent with a strong area-qualifier program. Houston-area brass instruction culture supports their foundational development."},
+  ww:{score:79,bar:"bar-ww",desc:"Developing woodwind section with good fundamentals.",subs:[{n:"Tone Quality",v:79},{n:"Technical Facility",v:80},{n:"Ensemble Clarity",v:79},{n:"Musical Expression",v:78}],detail:"Seven Lakes' woodwind section is developing. As the program's overall trajectory continues upward, the woodwinds will be a primary growth area."},
+  bat:{score:82,bar:"bar-bat",desc:"Strong battery — the section most likely responsible for the prelims → finals improvement.",subs:[{n:"Technical Precision",v:82},{n:"Timing & Unity",v:83},{n:"Musicality",v:82},{n:"Dynamic Range",v:81}],detail:"Seven Lakes' battery is the program's most developed section. Their timing and ensemble precision likely contributed significantly to the prelims-to-finals improvement — from 14th to 13th in the most competitive state finals in the country."},
+  pit:{score:78,bar:"bar-pit",desc:"Functional front ensemble with room for growth.",subs:[{n:"Keyboard Technique",v:78},{n:"Electronics Integration",v:77},{n:"Ensemble Blend",v:79},{n:"Musical Support",v:78}],detail:"The Seven Lakes pit is developing alongside the overall program. As investment in the front ensemble increases, this section will become a more significant scoring contributor."}
+},
+weather:{rain:86,heat:97,wind:83,cold:71,crisis:76},
+director:{name:"Seven Lakes Band Staff",initials:"SL",colors:["#4a1a6b","#e8b84b"],title:"Director of Bands — Katy ISD",arch:"THE KATY STANDARD",
+bio:"Katy ISD is synonymous with Texas high school excellence — in athletics, academics, and increasingly in fine arts. Seven Lakes is building its marching band identity within this tradition, benefiting from exceptional facilities, strong community support, and a large student population.",
+abil:{name:"RESOURCE CONVERSION",desc:"Katy ISD's commitment to fine arts provides Seven Lakes with facilities and staffing that many programs can only aspire to. The program is successfully converting those resources into competitive results."},
+stats:[{v:"14→13",l:"Prelims→Finals"},{v:"Katy ISD",l:"Resource Advantage"},{v:"H-Town",l:"West Corridor"},{v:"Rising",l:"Program"}]},
+history:[
+  {yr:"2025",evt:"UIL 6A State Finals",res:"13th (↑ from Prelims 14th)",rc:"rn"},
+  {yr:"2024",evt:"UIL 6A State Finals",res:"14th",rc:"rm"},
+  {yr:"2023",evt:"UIL 6A State Finals",res:"13th",rc:"rm"},
+],
+region:{name:"Katy ISD · West Houston Cluster",code:"UIL Region — West Houston / Katy",diff:82,
+info:"Seven Lakes navigates the Katy ISD regional environment, which includes Taylor HS and other strong district programs. Katy is known for strong athletics and growing fine arts programs.",
+rivals:[{n:"Taylor HS (Katy)",note:"Same Katy ISD — district competition"},{n:"Tompkins HS",note:"Same Katy ISD — fast-growing campus"}]},
+ctx:{culture:"Seven Lakes is building an identity within the Katy ISD tradition of excellence. The program's 'big game' improvement (prelims to finals) suggests a mental toughness that is being cultivated — which is the most important quality for a program trying to move into the top 10.",
+community:"Katy ISD provides extraordinary support for its programs. The community's investment in Seven Lakes fine arts is growing as the program's results improve.",
+looking:"Seven Lakes' path forward requires establishing a consistent top-10 state finish before targeting a medal. Their prelims-to-finals improvement is a positive sign — if they can bring that championship-round energy to prelims, they will move up significantly.",
+stats:[{v:"Katy ISD",l:"Top District"},{v:"14→13",l:"'25 Climb"},{v:"H-Town",l:"West"},{v:"Rising",l:"Trajectory"}]}},
+
+/* ── 14. PROSPER ── */
+{id:13,rank:14,school:"Prosper HS",isd:"Prosper ISD",city:"Prosper, TX",
+show:'"2025 Production" — First Modern-Era State Finals · Storm-Tested Season',
+ovr:82,dev:"dev-rising",devLbl:"▲▲▲ SURGING",
+prelims:13,finals:14,
+medals:[{t:"mpop",l:"2025 UIL 6A State Finals Qualifier — First in Modern Program Era"},{t:"mboa",l:"BOA North Texas Regional Host — Annual (Children's Health Stadium)"},{t:"mboa",l:"2024 BOA Prosper Regional — 4th Place (87.85 pts)"},{t:"mpop",l:"2 Severe Weather Events Performed Through — 2025 Season"}],
+ability:{icon:"⛈️",name:"STORM TESTED · LOCKED IN",
+  rules:[
+    {lbl:"Type",val:"<strong>Passive · Always Active</strong>"},
+    {lbl:"Effect",val:"Prosper performed through 2 documented severe weather events during the 2025 marching season. Rain, lightning delays, and storm conditions do not reduce any section's performance output."},
+    {lbl:"Bonus",val:"All weather resistance ratings cannot fall below <strong>88</strong>. Crisis resistance permanently set to <strong>88</strong>. Rain and Wind resistance elevated to <strong>94</strong> and <strong>90</strong> respectively. Home field advantage at Children's Health Stadium adds <strong>+5</strong> to BOA regional scores."},
+    {lbl:"Trigger",val:"Permanent. Two severe weather performances in one season is an extraordinary data point. This program does not flinch when the skies open. That mental fortitude carries into every competitive environment."}
+  ],badges:["ab-passive"]},
+devInfo:"<strong>SURGING — ONE OF THE HOTTEST PROGRAMS IN TEXAS.</strong> Prosper ISD is one of the fastest-growing school districts in the state, and the band program is rising with it. Going from not advancing to state in 2024 (16th in prelims) to qualifying for state finals in 2025 — and performing through 2 severe weather events along the way — is a program-defining leap. The battery's insane prelims performance, the home BOA regional advantage, and the community momentum behind this program all point in one direction: up.",
+traits:[{l:"2025 State Finals Qualifier",c:"tr-g"},{l:"2x Severe Weather — Never Stopped",c:"tr-c"},{l:"BOA Regional Host Program",c:"tr-b"},{l:"Battery — Insane Prelims Run",c:"tr-r"},{l:"Fastest-Growing ISD in TX",c:"tr-n"},{l:"Storm Tested · Locked In",c:"tr-c"}],
+sections:{
+  cg:{score:78,bar:"bar-cg",desc:"Guard program developing rapidly. Clear growth trajectory as program expands its visual infrastructure.",subs:[{n:"Choreography",v:78},{n:"Equipment Work",v:77},{n:"Ensemble Alignment",v:79},{n:"Production Value",v:78}],detail:"Prosper's color guard is building with the program. The visual program is receiving increased investment as the competitive results justify further development. Expect significant growth in this caption over the next 2-3 seasons as the program's infrastructure matures."},
+  brs:{score:84,bar:"bar-brs",desc:"Stronger than the overall rank suggests. Consistent tone and ensemble sound — a section on an upward trajectory with a clear development identity.",subs:[{n:"Tone Quality",v:84},{n:"Intonation",v:83},{n:"Technique",v:84},{n:"Ensemble Blend",v:84}],detail:"Prosper's brass section consistently performs above what their state ranking suggests. Their development within the competitive North Texas band culture — including hosting BOA regionals and observing elite programs up close — has accelerated their growth. The brass section is the wind section's stronger caption and continues to improve."},
+  ww:{score:71,bar:"bar-ww",desc:"An area of active development. The woodwind section lags behind the brass and percussion captions — the program's honest opportunity for growth.",subs:[{n:"Tone Quality",v:71},{n:"Technical Facility",v:72},{n:"Ensemble Clarity",v:71},{n:"Musical Expression",v:70}],detail:"Prosper's woodwind section is the program's most clearly developing caption. As the fastest-growing ISD in Texas adds students and resources, the woodwind program will benefit from increased recruitment depth. This section represents the biggest opportunity for scoring improvement and is an area where targeted investment will yield returns."},
+  bat:{score:89,bar:"bar-bat",desc:"STANDOUT — The battery delivered an exceptional prelims performance that significantly exceeded expectations. The drumline is the program's most elite section.",subs:[{n:"Technical Precision",v:89},{n:"Timing & Unity",v:90},{n:"Musicality",v:88},{n:"Dynamic Range",v:88}],detail:"The Prosper battery is the engine of this program's competitive identity. In prelims, the drumline delivered a performance that drew attention from observers and judges — a level of execution that placed them in conversation with batteries from programs ranked much higher. Their consistency, inner-voice separation, and musical sensitivity made them the most impressive section on the floor for their scoring tier. This is the section that wins Prosper competitions."},
+  pit:{score:81,bar:"bar-pit",desc:"Solid front ensemble supporting the battery's dominance. Better than the program's overall rank suggests.",subs:[{n:"Keyboard Technique",v:81},{n:"Electronics Integration",v:80},{n:"Ensemble Blend",v:82},{n:"Musical Support",v:81}],detail:"Prosper's pit is a developing caption with meaningful strengths. Their ability to support the battery's complex writing shows musical sophistication that is ahead of where many programs at their competitive stage operate. As the program grows and invests further in the front ensemble, this caption will become a primary scoring driver."}
+},
+weather:{rain:94,heat:85,wind:90,cold:80,crisis:88},
+director:{name:"Prosper Band Staff",initials:"PHS",colors:["#1a4a8b","#e8b84b"],title:"Director of Bands — Prosper HS, Prosper ISD",arch:"THE NEXT GREAT ONE",
+bio:"The Prosper ISD band program is riding one of the most remarkable school district growth stories in Texas history. Prosper is one of the fastest-growing ISDs in the state, and the band program is growing with it. Hosting the annual BOA North Texas Regional at Children's Health Stadium gives the staff and students extraordinary exposure to elite programs and elite competitive standards. In 2025, they converted that knowledge — and a storm-tested season — into the program's first modern-era state finals qualification.",
+abil:{name:"GROWTH WAVE COMMAND",desc:"In a district adding thousands of students per year, Prosper's directors have the rare advantage of an expanding talent pool. The program is smart enough to capitalize on it — and the 2025 state finals qualification (after performing through 2 severe weather events) proves it."},
+stats:[{v:"2025",l:"State Finals (1st!)"},{v:"BOA Host",l:"N. Texas Regional"},{v:"2x Storm",l:"Performed Through"},{v:"Batt.",l:"Insane Prelims"}]},
+history:[
+  {yr:"2025",evt:"UIL 6A State Finals (Modern-Era 1st!)",res:"14th",rc:"rg"},
+  {yr:"2025",evt:"2x Severe Weather Events",res:"Performed Through Both",rc:"rg"},
+  {yr:"2024",evt:"UIL 6A State Prelims",res:"16th — Did Not Advance",rc:"rm"},
+  {yr:"2024",evt:"BOA Prosper Regional (Home!)",res:"4th — 87.85 Points",rc:"rbl"},
+  {yr:"2023",evt:"UIL 6A State Prelims",res:"19th",rc:"rm"},
+  {yr:"2023",evt:"BOA North Texas Regional (Home!)",res:"2nd — 86.5 Points",rc:"rs"},
+  {yr:"2022",evt:"BOA North Texas Regional (Home!)",res:"Top-10 Finish",rc:"rbl"},
+],
+region:{name:"North Texas Corridor — Prosper / North Dallas",code:"UIL Region A — North DFW (Same Region as FM, Hebron & Marcus)",diff:97,
+info:"Prosper competes within the same North Texas regional sphere as Flower Mound, Hebron, and Marcus — three programs that are among the top-10 nationally. While in an adjacent qualifying area (not the identical area bracket as the LISD trio), Prosper navigates a regional circuit of equivalent competitive depth. The North DFW corridor is the most competitive marching band region in Texas, and Prosper qualifies through it every year.",
+rivals:[{n:"Wakeland HS (Frisco)",note:"Nationally competitive 5A program in same regional sphere"},{n:"Marcus HS / LISD Programs",note:"Top-3 nationally in the broader North Texas region"}]},
+ctx:{culture:"Prosper's 2025 season was defined by two things: the battery's extraordinary prelims performance, and the program's refusal to be stopped by severe weather. Performing through not one but two significant weather events in the 2025 season created a team identity around resilience. These experiences will compound — the program now knows it can handle anything.",
+community:"Prosper ISD is one of the fastest-growing districts in Texas, with thousands of new students enrolling each year. The community's investment in the band program has grown alongside enrollment — creating a resource environment that will support continued competitive development. Children's Health Stadium (hosting the annual BOA North Texas Regional) is one of the best band performance facilities in the state.",
+looking:"The trajectory is unmistakable. From 19th in prelims in 2023 to 16th in 2024 to 13th in prelims (state finals qualifier) in 2025. If this progression continues, a top-10 state finish is achievable within 2 seasons. The battery's insane prelims performance in 2025 proves the program has elite-level capabilities — the challenge is developing every section to match that standard.",
+stats:[{v:"Reg. A",l:"Same as FM/Hebron"},{v:"2x Storm",l:"Never Stopped"},{v:"Battery",l:"Prelims Standout"},{v:"Fastest",l:"Growing ISD TX"}]}
+}
+
+];
+
+// ═══════════════════════════════════════════════
+// BOOT
+// ═══════════════════════════════════════════════
+function boot(){
+  const b=document.getElementById('boot');
+  b.classList.add('gone');
+  setTimeout(()=>{b.style.display='none';document.getElementById('app').classList.add('on');buildRoster();},700);
+}
+
+// ═══════════════════════════════════════════════
+// ROSTER
+// ═══════════════════════════════════════════════
+function buildRoster(){
+  const g=document.getElementById('rgrid');
+  const sec_keys=['cg','brs','ww','bat','pit'];
+  const sec_labels=['C/G','BRS','WW','BAT','PIT'];
+  g.innerHTML=BANDS.map(b=>{
+    const s=b.sections;
+    const mini=sec_keys.map((k,i)=>`<div class="bsec"><span class="bsec-v ${ovrCls(s[k].score)}">${s[k].score}</span><span class="bsec-l">${sec_labels[i]}</span></div>`).join('');
+    return `<div class="bcard r${Math.min(b.rank,4)}" onclick="showProfile(${b.id})">
+      <div class="bcard-top-bar"></div>
+      <div class="bcard-body">
+        <div class="bcard-row">
+          <div class="bcard-rank">${b.rank}</div>
+          <div class="bcard-info"><div class="bcard-school">${b.school}</div><div class="bcard-isd">${b.isd} · ${b.city}</div></div>
+          <div class="bcard-ovr-block"><span class="bcard-ovr ${ovrCls(b.ovr)}">${b.ovr}</span><span class="bcard-ovr-lbl">OVR</span></div>
+        </div>
+        <div class="bcard-sections">${mini}</div>
+      </div>
+      <div class="bcard-foot">
+        <div class="dev-pill ${b.dev}">${b.devLbl}</div>
+        <div class="bcard-city">${b.city}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════
+// PROFILE
+// ═══════════════════════════════════════════════
+function showProfile(id){
+  const b=BANDS[id];
+  document.getElementById('roster').style.display='none';
+  document.getElementById('profile').classList.add('on');
+  document.getElementById('backbtn').classList.add('on');
+  document.getElementById('crumb').innerHTML=`<span style="cursor:pointer;color:var(--muted)" onclick="goRoster()">All Finalists</span> <span style="color:var(--dim)">›</span> <span class="here">${b.school}</span>`;
+
+  // Hero
+  document.getElementById('hero').setAttribute('data-n','#'+b.rank);
+  document.getElementById('h-eye').textContent=`UIL 6A Finals · ${b.isd} · Rank #${b.rank} of 14`;
+  document.getElementById('h-name').textContent=b.school;
+  document.getElementById('h-sub').textContent=`${b.city} · Conference 6A · ${b.isd}`;
+  document.getElementById('h-show').textContent=b.show;
+  document.getElementById('h-ovr').textContent=b.ovr;
+  document.getElementById('h-ovr').className='ovr-num '+ovrCls(b.ovr);
+  const db=document.getElementById('h-devbadge');
+  db.className='dev-pill '+b.dev;
+  db.textContent=b.devLbl;
+  document.getElementById('h-medals').innerHTML=b.medals.map(m=>`<span class="medal-tag ${m.t}">${m.l}</span>`).join('');
+
+  buildOv(b);buildSec(b);buildDir(b);buildHist(b);buildReg(b);buildCtx(b);
+
+  // reset tabs
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('on',i===0));
+  document.querySelectorAll('.pane').forEach((p,i)=>p.classList.toggle('on',i===0));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// OVERVIEW
+function buildOv(b){
+  // ability
+  const rul=b.ability.rules.map(r=>`<div class="abil-rule"><div class="abil-rule-label">${r.lbl}</div><div class="abil-rule-val">${r.val}</div></div>`).join('<div class="abil-divider"></div>');
+  const badges=b.ability.badges.map(c=>`<span class="abil-badge ${c}">${c==='ab-passive'?'Passive':c==='ab-active'?'Active':'Conditional'}</span>`).join('');
+  document.getElementById('ov-abil').innerHTML=`
+    <div class="ability-card">
+      <div class="abil-header">
+        <div class="abil-icon">${b.ability.icon}</div>
+        <div class="abil-title-block">
+          <div class="abil-name">${b.ability.name}</div>
+          <div class="abil-type-row">${badges}</div>
+        </div>
+      </div>
+      <div class="abil-body">${rul}</div>
+    </div>`;
+
+  document.getElementById('ov-dev').innerHTML=b.devInfo;
+
+  document.getElementById('ov-traits').innerHTML=b.traits.map(t=>`<span class="tr ${t.c}">${t.l}</span>`).join('');
+
+  // compare
+  const delta=b.prelims-b.finals;
+  const dStr=delta>0?`<span style="color:var(--green)">▲ Improved ${delta} place${delta>1?'s':''} in Finals</span>`:delta<0?`<span style="color:var(--red)">▼ Dropped ${Math.abs(delta)} place${Math.abs(delta)>1?'s':''} from Prelims to Finals</span>`:`<span style="color:var(--muted)">Same position in both rounds</span>`;
+  document.getElementById('ov-cmp').innerHTML=`
+    <div class="compare-row"><div class="cmp-lbl">Prelims</div><div class="cmp-bar"><div class="cmp-fill fill-pre" style="width:${pct(Math.max(5,100-(b.prelims-1)*6.2))}"></div></div><div class="cmp-val" style="color:${b.prelims<=3?'var(--gold)':'var(--text)'}">#${b.prelims}</div></div>
+    <div class="compare-row"><div class="cmp-lbl">Finals</div><div class="cmp-bar"><div class="cmp-fill fill-fin" style="width:${pct(Math.max(5,100-(b.finals-1)*6.2))}"></div></div><div class="cmp-val" style="color:${b.finals<=3?'var(--gold)':'var(--text)'}">#${b.finals}</div></div>
+    <div style="margin-top:10px;font-size:12px;font-family:'Rajdhani',sans-serif;letter-spacing:1px;">${dStr}</div>`;
+
+  // weather
+  const wx=b.weather;
+  document.getElementById('ov-wx').innerHTML=`
+    <div class="wx-grid">
+      <div class="wx-cell"><div class="wx-icon">🌧️</div><span class="wx-label">Rain</span><span class="wx-score" style="color:${barCol(wx.rain)}">${wx.rain}</span></div>
+      <div class="wx-cell"><div class="wx-icon">☀️</div><span class="wx-label">Heat</span><span class="wx-score" style="color:${barCol(wx.heat)}">${wx.heat}</span></div>
+      <div class="wx-cell"><div class="wx-icon">💨</div><span class="wx-label">Wind</span><span class="wx-score" style="color:${barCol(wx.wind)}">${wx.wind}</span></div>
+      <div class="wx-cell"><div class="wx-icon">❄️</div><span class="wx-label">Cold</span><span class="wx-score" style="color:${barCol(wx.cold)}">${wx.cold}</span></div>
+      <div class="wx-cell"><div class="wx-icon">🚨</div><span class="wx-label">Crisis</span><span class="wx-score" style="color:${barCol(wx.crisis)}">${wx.crisis}</span></div>
+    </div>`;
+
+  // snap
+  const sk=['cg','brs','ww','bat','pit'];
+  const sl=['Color Guard','Brass','Woodwinds','Battery','Pit'];
+  document.getElementById('ov-snap').innerHTML=sk.map((k,i)=>`
+    <div class="mini-bar-row">
+      <div class="mbl">${sl[i]}</div>
+      <div class="mbw"><div class="mbf ${b.sections[k].bar}" style="width:${b.sections[k].score}%"></div></div>
+      <div class="mbv" style="color:${barCol(b.sections[k].score)}">${b.sections[k].score}</div>
+    </div>`).join('');
+}
+
+// SECTIONS
+function buildSec(b){
+  const names={cg:'Color Guard',brs:'Brass Section',ww:'Woodwinds',bat:'Battery / Drumline',pit:'Front Ensemble (Pit)'};
+  document.getElementById('sec-grid').innerHTML=Object.entries(b.sections).map(([k,s])=>`
+    <div class="sec-card" onclick="toggleSec(this)">
+      <div class="sc-top">
+        <div class="sc-header"><div class="sc-name">${names[k]}</div><div class="sc-score ${ovrCls(s.score)}">${s.score}</div></div>
+        <div class="sc-tier" style="color:${barCol(s.score)}">${tier(s.score)}</div>
+        <div class="sc-bar-wrap"><div class="sc-bar ${s.bar}" style="width:${s.score}%"></div></div>
+        <div class="sc-desc">${s.desc}</div>
+        <div class="sc-expand-hint">▼ Click to expand deep analysis</div>
+      </div>
+      <div class="sc-detail">
+        <div class="sc-subs">${s.subs.map(sub=>`<div class="sc-sub"><span class="sc-sub-name">${sub.n}</span><span class="sc-sub-val" style="color:${barCol(sub.v)}">${sub.v}</span></div>`).join('')}</div>
+        <div class="sc-detail-note">${s.detail}</div>
+      </div>
+    </div>`).join('');
+}
+
+function toggleSec(el){
+  el.classList.toggle('expanded');
+}
+
+// DIRECTOR
+function buildDir(b){
+  const d=b.director;
+  const g=`linear-gradient(135deg,${d.colors[0]},${d.colors[1]})`;
+  document.getElementById('dir-content').innerHTML=`
+    <div class="dir-card">
+      <div class="dir-layout">
+        <div class="dir-avatar" style="">
+          <div class="dir-avatar-bg" style="background:${g};position:absolute;inset:0;"></div>
+          <div class="dir-avatar-initials">${d.initials}</div>
+          <div class="dir-avatar-bar"><span class="dir-avatar-yrs">Director</span></div>
+        </div>
+        <div class="dir-info">
+          <div class="dir-name">${d.name}</div>
+          <div class="dir-title">${d.title}</div>
+          <div class="dir-archetype">${d.arch}</div>
+        </div>
+      </div>
+      <div class="dir-bio">${d.bio}</div>
+      <div class="dir-abil">
+        <div class="dir-abil-lbl">Director Special Ability</div>
+        <div class="dir-abil-name">${d.abil.name}</div>
+        <div class="dir-abil-desc">${d.abil.desc}</div>
+      </div>
+      <div class="dir-stats">${d.stats.map(s=>`<div class="ds"><span class="ds-v">${s.v}</span><span class="ds-l">${s.l}</span></div>`).join('')}</div>
+    </div>`;
+}
+
+// HISTORY
+function buildHist(b){
+  document.getElementById('hist-content').innerHTML=`<div class="card-block">${b.history.map(h=>`<div class="hist-row"><div class="hist-yr">${h.yr}</div><div class="hist-evt">${h.evt}</div><div class="hist-res ${h.rc}">${h.res}</div></div>`).join('')}</div>`;
+}
+
+// REGION
+function buildReg(b){
+  const r=b.region;
+  const fillColor=r.diff>=97?'linear-gradient(90deg,#1e4fa0,#ef4444)':r.diff>=90?'linear-gradient(90deg,#1e4fa0,#e8b84b)':'linear-gradient(90deg,#065f46,#4a8fff)';
+  document.getElementById('reg-content').innerHTML=`
+    <div class="reg-block">
+      <div class="reg-title">${r.name}</div>
+      <div class="reg-code">${r.code}</div>
+      <div class="reg-diff-row">
+        <div class="reg-diff-lbl">Difficulty</div>
+        <div class="reg-diff-bar"><div class="reg-diff-fill" style="background:${fillColor};width:${r.diff}%"></div></div>
+        <div class="reg-diff-val" style="color:${r.diff>=95?'var(--red)':r.diff>=88?'var(--gold)':'var(--blue)'}">${r.diff}</div>
+      </div>
+      <div class="reg-info">${r.info}</div>
+      <div class="rival-header">Primary Rivals</div>
+      ${r.rivals.map(rv=>`<div class="rival-row"><strong>${rv.n}</strong><span>${rv.note}</span></div>`).join('')}
+    </div>`;
+}
+
+// CONTEXT
+function buildCtx(b){
+  const c=b.ctx;
+  document.getElementById('ctx-content').innerHTML=`
+    <div class="ctx-section">
+      <h3>Program Culture</h3>
+      <p>${c.culture}</p>
+    </div>
+    <div class="ctx-section">
+      <h3>Community & Infrastructure</h3>
+      <p>${c.community}</p>
+    </div>
+    <div class="ctx-section">
+      <h3>Looking Ahead</h3>
+      <p>${c.looking}</p>
+    </div>
+    <div class="ctx-section">
+      <h3>Key Program Stats</h3>
+      <div class="ctx-stats-row">${c.stats.map(s=>`<div class="ctx-stat"><span class="ctx-stat-val">${s.v}</span><span class="ctx-stat-lbl">${s.l}</span></div>`).join('')}</div>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════
+function goRoster(){
+  document.getElementById('roster').style.display='block';
+  document.getElementById('profile').classList.remove('on');
+  document.getElementById('backbtn').classList.remove('on');
+  document.getElementById('crumb').innerHTML='<span class="here">All Finalists</span>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function swTab(name,el){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('p'+name).classList.add('on');
+  el.classList.add('on');
+}
+</script>
+</body>
+</html>
+HTMLEOF
+echo "Done. File size: $(wc -c < /mnt/user-data/outputs/uil-band-franchise.html) bytes"
